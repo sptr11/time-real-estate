@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore — Time real estate</title>
+<meta name="description" content="Search, filter, compare and download 830 US jobs, 22 time studies, and 18,465 O*NET tasks.">
+<meta property="og:title" content="Explore — Time real estate">
+<meta property="og:description" content="Filter 830 US jobs by size, pay and evidence. Inspect and compare 22 time studies side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sptr11.github.io/time-real-estate/explore.html">
+<meta property="og:image" content="https://sptr11.github.io/time-real-estate/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <div class="w">
+    <a class="brand" href="./index.html">Time real estate</a>
+    <div class="nav-links">
+      <a href="./index.html">Map</a>
+      <a href="./explore.html" aria-current="page">Explore</a>
+      <a href="./method.html">Method</a>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Cycle color theme">Theme: Auto</button>
+    </div>
+  </div>
+</nav>
+
+<header class="w page-head">
+  <h1>Explore the data</h1>
+  <p class="sublead">Every job and time study behind the map. Guesses are not included here.</p>
+</header>
+
+<main class="w" style="padding-bottom:36px">
+  <div class="explore-tabs">
+    <div class="seg" role="tablist" aria-label="Explorer sections" id="tabs">
+      <button type="button" role="tab" id="tab-jobs" data-tab="jobs" aria-selected="true">Jobs</button>
+      <button type="button" role="tab" id="tab-studies" data-tab="studies" aria-selected="false">Studies</button>
+      <button type="button" role="tab" id="tab-compare" data-tab="compare" aria-selected="false">Compare</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button type="button" id="filter-toggle" class="btn sm mobile-filter-toggle" aria-expanded="false">Filters</button>
+      <button type="button" id="copy-link" class="btn sm">Copy link</button>
+      <button type="button" id="export-csv" class="btn sm">CSV</button>
+    </div>
+  </div>
+
+  <!-- JOBS TAB -->
+  <section id="view-jobs" role="tabpanel" aria-labelledby="tab-jobs">
+    <div class="filter-bar" id="jobs-filters">
+      <label class="filter-field grow">Search job or SOC code
+        <input type="search" id="jf-q" placeholder="e.g. nurse, actor, 15-1252" autocomplete="off">
+      </label>
+      <label class="filter-field">Group
+        <select id="jf-group"></select>
+      </label>
+      <label class="filter-field">Size
+        <select id="jf-size">
+          <option value="">All sizes</option>
+          <option value="1m">1M+ jobs</option>
+          <option value="250k">250K+ jobs</option>
+          <option value="50k">50K+ jobs</option>
+          <option value="u50k">Under 50K</option>
+        </select>
+      </label>
+      <label class="filter-field">Annual pay
+        <select id="jf-pay">
+          <option value="">All pay levels</option>
+          <option value="u50">Under $50K</option>
+          <option value="50-80">$50K–$80K</option>
+          <option value="80-120">$80K–$120K</option>
+          <option value="120p">$120K+</option>
+          <option value="hourly">Hourly only (no annual)</option>
+        </select>
+      </label>
+      <label class="filter-field">Evidence
+        <select id="jf-evidence">
+          <option value="">All evidence</option>
+          <option value="measured">Measured since 2015</option>
+          <option value="thin">Thin evidence</option>
+          <option value="none">None found</option>
+        </select>
+      </label>
+      <div class="filter-summary">
+        <span class="filter-count" id="jobs-count">—</span>
+        <button type="button" id="jf-reset" class="btn sm ghost" hidden>Reset</button>
+      </div>
+    </div>
+
+    <div class="explore-grid">
+      <div>
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Average annual pay vs. number of jobs (log scale)</h3>
+            <div class="chart-legend">
+              <span><i style="background:var(--ok-ink)"></i>Measured since 2015</span>
+              <span><i style="background:var(--warn-line)"></i>Thin</span>
+              <span><i style="background:var(--mute);opacity:.55"></i>None</span>
+            </div>
+          </div>
+          <div class="chart-svg-wrap" id="jobs-chart"></div>
+          <p class="chart-caption" id="jobs-chart-caption"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="jobs-table">
+            <thead>
+              <tr>
+                <th><button type="button" data-sort="title">Job</button></th>
+                <th><button type="button" data-sort="group">Group</button></th>
+                <th class="r-align"><button type="button" data-sort="jobs">Jobs</button></th>
+                <th class="r-align"><button type="button" data-sort="mean_pay">Avg pay</button></th>
+                <th class="r-align"><button type="button" data-sort="total_wages">Total wages</button></th>
+                <th class="r-align"><button type="button" data-sort="studies">Studies</button></th>
+                <th><button type="button" data-sort="evidence">Evidence</button></th>
+              </tr>
+            </thead>
+            <tbody id="jobs-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Weekly hours are published by BLS only for the 22 occupation groups, not individual jobs. Total wages = jobs × mean annual pay (omitted where BLS suppresses annual pay).</p>
+      </div>
+
+      <aside class="panel" id="job-panel" aria-live="polite" aria-label="Job details">
+        <button type="button" class="btn sm panel-close" id="job-panel-close">← Back to jobs</button>
+        <div id="job-panel-body"><p class="kind">Select a job to inspect tasks and studies.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STUDIES TAB -->
+  <section id="view-studies" role="tabpanel" aria-labelledby="tab-studies" hidden>
+    <div class="filter-bar" id="studies-filters">
+      <label class="filter-field grow">Search title, limit, or funder
+        <input type="search" id="sf-q" placeholder="e.g. nurse, Epic, Tennessee" autocomplete="off">
+      </label>
+      <label class="filter-field">Group
+        <select id="sf-group"></select>
+      </label>
+      <label class="filter-field">Method
+        <select id="sf-method">
+          <option value="">All methods</option>
+          <option value="observed">Observed</option>
+          <option value="system logs">System logs</option>
+          <option value="random prompts">Random prompts</option>
+          <option value="diary">Diary</option>
+          <option value="survey">Survey</option>
+          <option value="not stated">Not stated</option>
+        </select>
+      </label>
+      <label class="filter-field">Data year
+        <select id="sf-era">
+          <option value="">All years</option>
+          <option value="2015p">Measured 2015+</option>
+          <option value="2000-2014">Measured 2000–2014</option>
+          <option value="pre2000">Measured pre-2000</option>
+          <option value="unstated">Year unstated</option>
+        </select>
+      </label>
+      <label class="filter-field">Country
+        <select id="sf-country">
+          <option value="">All countries</option>
+          <option value="US">US only</option>
+          <option value="US and other">US and other</option>
+        </select>
+      </label>
+      <label class="filter-field">Whole day?
+        <select id="sf-whole">
+          <option value="">Yes &amp; no</option>
+          <option value="yes">Whole day</option>
+          <option value="no">Partial only</option>
+        </select>
+      </label>
+      <div class="filter-summary">
+        <span class="filter-count" id="studies-count">—</span>
+        <button type="button" id="sf-reset" class="btn sm ghost" hidden>Reset</button>
+      </div>
+    </div>
+
+    <div class="explore-grid">
+      <div>
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Study timeline by method</h3>
+            <div class="chart-legend">
+              <span><i style="background:var(--ink)"></i>Solid = year measured</span>
+              <span><i class="hollow"></i>Dashed = pub. year (measurement unstated)</span>
+            </div>
+          </div>
+          <div class="chart-svg-wrap" id="studies-chart"></div>
+          <p class="chart-caption">Horizontal bars show multi-year collection spans. Dot size is uniform because study samples use incompatible units (doctors, projects, schools, shifts).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="studies-table">
+            <thead>
+              <tr>
+                <th><button type="button" data-sort="title">Job studied</button></th>
+                <th><button type="button" data-sort="plot_year">Year of data</button></th>
+                <th><button type="button" data-sort="method">Method</button></th>
+                <th><button type="button" data-sort="sample">Sample</button></th>
+                <th><button type="button" data-sort="country">Country</button></th>
+                <th><button type="button" data-sort="share_of">What share is of</button></th>
+                <th><button type="button" data-sort="checked">Checked</button></th>
+              </tr>
+            </thead>
+            <tbody id="studies-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="panel" id="study-panel" aria-live="polite" aria-label="Study details">
+        <button type="button" class="btn sm panel-close" id="study-panel-close">← Back to studies</button>
+        <div id="study-panel-body"><p class="kind">Select a study to inspect its split and limits.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- COMPARE TAB -->
+  <section id="view-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="presets">
+      <span>Presets:</span>
+      <button type="button" class="btn sm ghost" data-preset="doctors-observed-2016,doctors-prompts-2020">Clinic doctors (disagree)</button>
+      <button type="button" class="btn sm ghost" data-preset="doctors-observed-2016,doctors-prompts-2020,doctors-records-2024">Clinic doctors (all 3)</button>
+      <button type="button" class="btn sm ghost" data-preset="er-nurses-2021,ward-nurses-2008">Nurses: ER vs ward</button>
+      <button type="button" class="btn sm ghost" data-preset="managers-1988,ceos-2018">Managers vs CEOs</button>
+    </div>
+
+    <div class="compare-controls" id="compare-controls"></div>
+    <div style="margin-bottom:14px">
+      <button type="button" id="compare-add" class="btn sm">+ Add study (up to 4)</button>
+    </div>
+
+    <div id="compare-example-note"></div>
+    <div id="compare-warnings"></div>
+    <div class="compare-grid" id="compare-grid"></div>
+  </section>
+</main>
+
+<div id="chart-tip" class="chart-tip" hidden></div>
+
+<script type="module" src="./js/explore.js"></script>
+</body>
+</html>

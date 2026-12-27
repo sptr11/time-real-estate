@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time real estate — Where US working hours go</title>
+<meta name="description" content="A map and data explorer of US working hours across 22 occupation groups, 830 jobs, and 22 time studies.">
+<meta property="og:title" content="Time real estate">
+<meta property="og:description" content="Americans work 6 billion hours a week. Few of them have been timed. Explore the map and the 22 studies behind it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sptr11.github.io/time-real-estate/">
+<meta property="og:image" content="https://sptr11.github.io/time-real-estate/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <div class="w">
+    <a class="brand" href="./index.html">Time real estate</a>
+    <div class="nav-links">
+      <a href="./index.html" aria-current="page">Map</a>
+      <a href="./explore.html">Explore</a>
+      <a href="./method.html">Method</a>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Cycle color theme">Theme: Auto</button>
+    </div>
+  </div>
+</nav>
+
+<header class="w page-head">
+  <h1>Time real estate</h1>
+  <p class="lead" id="lead-headline">Americans work 6 billion hours a week. Few of them have been timed.</p>
+  <p class="sublead" id="lead-sub">Loading data from BLS 2025, O*NET 31.0 and 22 time studies…</p>
+</header>
+
+<div class="w bar">
+  <div class="seg" id="layers" role="group" aria-label="Map layer">
+    <button type="button" id="l-size" data-l="size" aria-pressed="true">Hours</button>
+    <button type="button" id="l-known" data-l="known" aria-pressed="false">What's known</button>
+  </div>
+  <div class="seg" id="views" role="group" aria-label="View">
+    <button type="button" id="v-map" data-v="map" aria-pressed="true">Map</button>
+    <button type="button" id="v-list" data-v="list" aria-pressed="false">List</button>
+  </div>
+  <label class="check" id="guess-label"><input type="checkbox" id="guess-toggle" checked> Show guesses</label>
+  <div class="find">
+    <input id="q" type="search" placeholder="Find a job, e.g. nurse" aria-label="Find a job or occupation group" autocomplete="off">
+    <div id="hits" hidden></div>
+  </div>
+</div>
+
+<div class="w"><p id="note" aria-live="polite"></p></div>
+
+<main class="w map-layout">
+  <section aria-label="Map of working hours">
+    <div id="crumb" hidden>
+      <button type="button" id="back" class="btn sm">← Back to map</button>
+      <b id="where"></b>
+    </div>
+    <div id="map"></div>
+    <ol id="list" hidden></ol>
+  </section>
+  <aside id="info" class="panel" aria-live="polite">
+    <p class="kind">Loading dataset…</p>
+  </aside>
+</main>
+
+<footer class="w site-foot">
+  <div class="cols">
+    <p><b>Hours &amp; remote share</b>People at work times average weekly hours, BLS household survey 2025 (<a href="https://www.bls.gov/cps/cpsaat62.htm">table 62</a>). Single jobs have no published hours.</p>
+    <p><b>Jobs &amp; pay</b>BLS employer survey, May 2025. Leaves out the self-employed, so totals differ from people at work.</p>
+    <p><b>Tasks &amp; studies</b><a href="https://www.onetcenter.org/database.html">O*NET 31.0</a> (CC BY 4.0) and 22 published studies. <a href="./method.html">Read the full method</a> or <a href="./explore.html">explore all rows</a>.</p>
+  </div>
+</footer>
+
+<script type="module" src="./js/map.js"></script>
+</body>
+</html>

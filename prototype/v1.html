@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time real estate</title>
+<meta name="claude:search" content="An interactive land map (treemap) of US working time. Each of 22 occupation groups is a plot whose area is the hours its people work in a week. Tap a plot to see one job's day, either timed by a study or described by its main tasks, plus large jobs, pay and time-use studies. A second layer shades plots by how strong the evidence is. Search for a job, or read the same data as a ranked list.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Tints follow old fire-insurance maps: pink, yellow, blue, violet and grey parcels on white streets */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#1b1a22,#f3f1ec);--mute:light-dark(#5a5866,#b5b2bd);--line:light-dark(#d9d6de,#383a44);
+--a:light-dark(#f7b9b4,#7d3b3c);--b:light-dark(#fadb78,#6f5a17);--c:light-dark(#a9cdf0,#2c5278);--d:light-dark(#cdbdeb,#51427a);--e:light-dark(#d3cdc4,#514d48);--flood:light-dark(#2f6fdb,#8dbbff);--act:light-dark(#b3261e,#ff9c92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 max(16px,2.5vw)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.w{padding-block:26px 16px}
+h1{font-size:clamp(34px,5vw,50px);font-weight:800;letter-spacing:-.02em}
+header p{max-width:64ch;margin-top:8px;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:10px}
+.seg{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;padding:4px 13px;font-weight:600;font-size:15px;border-left:1px solid var(--ink)}
+.seg button:first-child{border:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline-offset:-4px}
+.find{position:relative;flex:1 1 200px;max-width:340px}
+.find input{width:100%;height:46px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);padding:0 12px}
+#hits{position:absolute;z-index:5;left:0;right:0;top:50px;background:var(--bg);border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+#hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;min-height:44px;border-bottom:1px solid var(--line)}
+#hits button:hover{background:var(--line)}#hits small{display:block;color:var(--mute);font-size:13px}#hits p{padding:12px;color:var(--mute);font-size:15px}
+</style>
+<header class="w">
+<h1>Time real estate</h1>
+<p>People in the US work about 6 billion hours in an average week. This map divides that time into land: the bigger the plot, the more hours that kind of work takes. Tap a plot to look inside.</p>
+</header>
+<div class="w bar">
+<div class="seg" id="layers" role="group" aria-label="Map layer">
+<button type="button" id="l-size" data-l="size" aria-pressed="true">Hours</button><button type="button" id="l-known" data-l="known" aria-pressed="false">What's known</button></div>
+<div class="seg" id="views" role="group" aria-label="View"><button type="button" id="v-map" data-v="map" aria-pressed="true">Map</button><button type="button" id="v-list" data-v="list" aria-pressed="false">List</button></div>
+<div class="find"><input id="q" type="search" placeholder="Find a job, such as nurse" aria-label="Find a job or group" autocomplete="off"><div id="hits" hidden></div></div>
+</div>
+<style>
+#note{min-height:3em;font-size:15px;color:var(--mute);margin-bottom:8px;max-width:80ch}
+main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);gap:26px;align-items:start}
+#map{position:relative;height:clamp(500px,70vh,680px);overflow:hidden}
+.lay{position:absolute;inset:0;transform-origin:0 0}
+.p{position:absolute;border:0;padding:0;text-align:left;background:var(--k);overflow:hidden;border-radius:2px;color:var(--ink)}
+.p:is(button):hover{box-shadow:inset 0 0 0 3px var(--ink)}
+.p:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--act)}
+.p[aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.p span{position:absolute;left:8px;top:7px;right:6px;line-height:1.15;font-weight:700;font-size:15px;overflow-wrap:normal}
+.p.big span{font-size:20px}.p.sm span{font-size:13px;left:5px;top:5px;right:2px}
+.p span i{display:block;font-style:normal;font-weight:400;font-size:.86em;margin-top:3px}
+.p.sm span i{font-size:13px}
+.thin{background:color-mix(in srgb,var(--k) 34%,var(--bg));box-shadow:inset 0 0 0 1px var(--k)}
+.strip{display:flex;height:58px;gap:2px;margin:10px 0 8px}.strip i{background:var(--k);border-radius:2px}
+.day{margin:18px 0 20px}.day p{font-size:14px;color:var(--mute);margin-top:4px}
+.day div.g{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:15px;padding:3px 0}.day .g i{height:14px;background:var(--k);border-radius:2px}
+.day ul{margin:10px 0 0;padding-left:19px;font-size:15px}.day li{padding:2px 0}
+.blank{background:repeating-linear-gradient(135deg,var(--bg) 0 7px,var(--line) 7px 8px);box-shadow:inset 0 0 0 1px var(--line)}
+.blank span{background:var(--bg);right:auto!important;max-width:calc(100% - 12px);padding:1px 4px;margin:-1px -4px}
+#crumb{display:flex;align-items:center;gap:12px;margin-bottom:8px;min-height:44px}
+#crumb button{border:1px solid var(--ink);background:none;border-radius:6px;min-height:44px;padding:0 14px;font-weight:600}
+aside h2{font-size:27px;font-weight:800}
+.kind{font-size:15px;color:var(--mute);margin-top:5px}
+.fig{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:16px 0 20px;padding-block:14px;border-block:2px solid var(--ink)}
+.fig b{display:block;font-size:25px;line-height:1.1;font-weight:800}.fig span{font-size:14px;color:var(--mute)}
+aside h3{font-size:18px;margin-bottom:6px}
+.st{margin-bottom:18px}.st p{font-size:14px;color:var(--mute);margin:3px 0 7px}
+.r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;line-height:1.2;padding:3px 0}
+.r em{display:block;height:12px;background:var(--flood);font-style:normal}.r b{text-align:right}
+.void{height:64px;border-radius:2px;margin:6px 0 8px}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#map{height:600px}#note{min-height:4.5em}}
+@media(max-width:480px){.seg{width:100%}.seg button{flex:1;padding:4px 6px}.find{max-width:none}}
+</style>
+<div class="w"><p id="note" aria-live="polite"></p></div>
+<main class="w">
+<section aria-label="Map of working hours">
+<div id="crumb" hidden><button type="button" id="back">Back to map</button><b id="where"></b></div>
+<div id="map"></div>
+<style>
+#list{list-style:none;margin:0;padding:0}
+#list button{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:46px;padding:5px 2px}
+#list button:hover{background:var(--line)}#list button[aria-current=true]{font-weight:700}
+#list em{display:block;height:18px;background:var(--k)}#list b{text-align:right;font-size:15px}
+@media(max-width:480px){#list button{grid-template-columns:minmax(0,1fr) 5.2em}#list em{grid-column:1/3;grid-row:2;height:10px}}
+</style>
+<ol id="list" hidden></ol>
+</section>
+<aside id="info" aria-live="polite"></aside>
+</main>
+<style>
+footer.w{margin-top:44px;padding-block:22px 44px}footer h2{border-top:2px solid var(--ink);padding-top:20px}
+footer h2{font-size:22px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px 34px;font-size:15px}
+.cols b{display:block}
+</style>
+<footer class="w">
+<h2>How the land was measured</h2>
+<div class="cols">
+<p><b>Hours</b>People at work times their average weekly hours, from the household survey, 2025 averages: <a href="https://www.bls.gov/cps/cpsaat62.htm">BLS table 62</a>. October 2025 was not collected. The survey assigns all of a person's hours to their main job.</p>
+<p><b>Worked from home</b>The share of each group's paid hours worked at home, from the same table. The US average is calculated from the 22 groups.</p>
+<p><b>The day</b>One familiar job stands in for each group. A timed day uses one study's own shares. Otherwise the main tasks come from <a href="https://www.onetonline.org/">O*NET</a>, the US Department of Labor's job descriptions, shortened here. No study says what time of day things happen, so there are no clock times.</p>
+<p><b>Jobs and pay</b>Employer survey, <a href="https://www.bls.gov/news.release/archives/ocwage_05152026.htm">May 2025</a>. It counts jobs and leaves out the self-employed, so it won't match the number of people at work.</p>
+<p><b>What's known</b>Fifteen groups have at least one study, but only three have one that measured time with data from 2015 or later. Each study measures time differently, so don't compare percentages between studies. Hatched land means three rounds of searching found no usable study that could be checked, not that none exists.</p>
+</div>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const K={a:'Management and professional work',b:'Service work',c:'Sales and office work',d:'Building, repair and farm work',e:'Production and transport'};
+// id, short name, full name, kind, people at work (000), average weekly hours, % of hours at home, jobs, mean pay, large jobs
+const G=[
+['management','Management','Management','a',20239,41.9,24.2,11132700,145260,[['General and operations managers',3503020],['Financial managers',841710],['Computer and information systems managers',670570],['Sales managers',637080]]],
+['business','Business and finance','Business and financial operations','a',9876,39.8,39.8,10537240,95230,[['Accountants and auditors',1449500],['Business operations specialists, other',1087090],['Project management specialists',1066670],['Human resources specialists',912430]]],
+['computer','Computer and math','Computer and mathematical','a',6540,39.9,49.3,5260110,120080,[['Software developers',1687890],['Computer user support specialists',717190],['Computer systems analysts',519530]]],
+['engineering','Engineering','Architecture and engineering','a',3595,40.8,22.2,2617130,106830,[['Civil engineers',367840],['Industrial engineers',365740],['Mechanical engineers',296810]]],
+['science','Science','Life, physical and social science','a',1795,39.1,18.8,1473260,94600,[['Medical scientists',172340],['Environmental scientists',89250],['Chemists',82770]]],
+['social','Social services','Community and social service','a',2747,37.9,18.3,2668680,63410,[['Substance abuse and mental health counselors',491930],['Social and human service assistants',437860],['Child, family and school social workers',392550]]],
+['legal','Legal','Legal','a',1822,40.8,31.8,1305620,139510,[['Lawyers',754500],['Paralegals and legal assistants',392880]]],
+['education','Education','Education, training and library','a',8686,36.2,7.6,9100570,67540,[['Teaching assistants',1420350],['Elementary school teachers',1388390],['Secondary school teachers',1065210],['Middle school teachers',620090]]],
+['arts','Arts and media','Arts, design, entertainment, sports and media','a',3344,35.4,34.1,2046290,79790,[['Public relations specialists',283380],['Coaches and scouts',248950],['Graphic designers',197830]]],
+['healthcare','Healthcare','Healthcare practitioners and technical','a',9974,38.6,7.6,9823860,108700,[['Registered nurses',3379720],['Licensed practical nurses',648410],['Pharmacy technicians',471680]]],
+['care','Health support','Healthcare support','b',5620,35.7,9.3,7901670,40800,[['Home health and personal care aides',4305810],['Nursing assistants',1448910],['Medical assistants',817870],['Dental assistants',387790]]],
+['protective','Protective service','Protective service','b',3221,41.8,3.9,3776610,60720,[['Security guards',1283470],["Police and sheriff's patrol officers",670520],['Correctional officers and jailers',380500],['Firefighters',345990]]],
+['food','Food service','Food preparation and serving','b',8005,31.3,.9,13680750,37150,[['Fast food and counter workers',3854050],['Waiters and waitresses',2270910],['Restaurant cooks',1409890],['Food service supervisors',1223240]]],
+['cleaning','Cleaning and grounds','Building and grounds cleaning and maintenance','b',5513,35.4,1.6,4548260,40880,[['Janitors and cleaners',2209760],['Landscaping and groundskeeping workers',952640],['Maids and housekeeping cleaners',860670]]],
+['personal','Personal care','Personal care and service','b',3887,32.3,9.2,3255790,41070,[['Childcare workers',518910],['Amusement and recreation attendants',397830],['Recreation workers',331490],['Exercise trainers',322930]]],
+['sales','Sales','Sales and related','c',13710,37,17.5,13424300,54960,[['Retail salespersons',3897860],['Cashiers',3089410],['Sales representatives, services',1256010],['Sales representatives, wholesale and manufacturing',1238190]]],
+['office','Office support','Office and administrative support','c',15920,36.9,18.9,17753430,51560,[['Customer service representatives',2595750],['General office clerks',2464940],['Secretaries and administrative assistants',1706790],['Office supervisors',1436680]]],
+['farming','Farming','Farming, fishing and forestry','d',969,39.3,4.3,435200,41510,[['Crop and greenhouse farmworkers',265500],['Farm animal workers',32810]]],
+['construction','Construction','Construction and extraction','d',8203,39.9,1.5,6425160,65360,[['Construction laborers',1096780],['Construction supervisors',812210],['Electricians',757220],['Carpenters',670090]]],
+['repair','Repair','Installation, maintenance and repair','d',4928,41.3,2.5,6086190,63320,[['General maintenance and repair workers',1529700],['Automotive technicians and mechanics',704640],['Mechanic and repair supervisors',617500],['Industrial machinery mechanics',439640]]],
+['production','Production','Production','e',7678,40.3,3,8565760,51600,[['Assemblers and fabricators',1405030],['Production supervisors',673430],['Inspectors and testers',597370],['Welders',416210]]],
+['transport','Transport and moving','Transportation and material moving','e',11464,38.7,1,13677150,49850,[['Freight and stock movers, by hand',2950280],['Stockers and order fillers',2833810],['Heavy truck drivers',2062040],['Light truck drivers',983300]]]
+].map(r=>({id:r[0],n:r[1],full:r[2],k:r[3],ppl:r[4]*1e3,wk:r[5],home:r[6],jobs:r[7],pay:r[8],top:r[9],v:r[4]*1e3*r[5]}));
+// the day: job, timed study (group's study number) or tasks from O*NET, O*NET code
+const D={
+healthcare:['A clinic doctor',1],care:['A hospital nursing assistant',0],social:['A child protection worker',0],science:['A university researcher',0],construction:['A construction crew member',0],transport:['A truck driver',0],
+management:['A general manager',['Review sales and financial reports','Coordinate departments that make or sell things','Set staff schedules and assign duties','Manage budgets','Hire, train and evaluate people'],'11-1021'],
+business:['An accountant',['Check records and reports for accuracy','Process invoices','Reconcile accounts','Work out taxes and prepare returns','Prepare journal entries'],'13-2011'],
+computer:['A software developer',['Work out what users need','Test and document software','Consult with engineers and programmers','Fix and adapt existing software','Report on project status'],'15-1252'],
+engineering:['A civil engineer',['Check that work meets safety and other rules','Run work at a project site','Inspect sites for progress and safety','Calculate loads, grades and stresses','Design structures with drafting software'],'17-2051'],
+legal:['A lawyer',['Interpret laws and rulings for clients','Judge likely outcomes from past cases','Interview clients and witnesses','Represent clients in court','Draft and review legal documents'],'23-1011'],
+education:['An elementary school teacher',['Teach the class, groups and single students','Keep order','Plan lessons','Prepare materials and the room','Watch and assess how students are doing'],'25-2021'],
+arts:['A graphic designer',['Build layouts on a computer','Choose type, size and arrangement','Create graphics, logos and websites','Prepare files for printing','Meet clients to agree a design'],'27-1024'],
+protective:['A police patrol officer',['Patrol an area','Respond to emergencies','Investigate suspicious activity','Give first aid','Write reports on incidents'],'33-3051'],
+food:['A waiter',['Take orders','Pass orders to the kitchen','Check that guests are happy','Prepare checks and take payment','Clear and clean tables'],'35-3031'],
+cleaning:['A janitor',['Clean and stock restrooms','Empty trash','Sweep, mop and vacuum floors','Lock up and check for hazards','Report needed repairs'],'37-2011'],
+personal:['A childcare worker',['Keep the play area safe','Watch children play','Update parents','Dress children and change diapers','Clean toys and equipment'],'39-9011'],
+sales:['A shop salesperson',['Greet customers and find out what they want','Recommend and fetch products','Take payments','Get stock ready for sale','Answer questions about the store'],'41-2031'],
+office:['A customer service representative',['Talk with customers by phone or in person','Record each contact and what was done','Check that problems were fixed','Arrange billing and payments','Pass on complaints that are not resolved'],'43-4051'],
+farming:['A crop farmworker',['Pick fruit and vegetables by hand','Grade, sort and store crops','Set up and run irrigation','Repair farm machinery','Record yields and pesticide use'],'45-2092'],
+repair:['A maintenance worker',['Do routine upkeep','Test machines to find faults','Repair machines and buildings','Order parts and supplies','Fix wiring and plumbing'],'49-9071'],
+production:['A factory assembler',['Check parts and products for quality','Review work orders and blueprints','Rotate through the steps of a process','Clean work areas','Maintain equipment'],'51-2092']};
+// groups with at least one study that measured time (not a survey) with data from 2015 or later
+const NEW=new Set(['healthcare','care','construction']);
+const lvl=id=>!S[id]?'Blank':NEW.has(id)?'Recent, measured':'Thin evidence';
+// studies: title, note, rows [label, value, printed], bar maximum, url
+const S={
+healthcare:[
+['Outpatient physicians: share of the office day','57 US physicians watched for 430 hours, published 2016. The study groups the rest as administrative and other tasks.',[['Records and desk work',49.2],['Face to face with patients',27]],60,'https://pubmed.ncbi.nlm.nih.gov/27595430/','Observed'],
+['Outpatient physicians: share of work time','61 US physicians, 2017–18. Leaves out personal time. Counts time with a patient while typing as patient care.',[['Patient care',66.5],['Records only',20.7],['Administration',7.7],['Other',5]],100,'https://pmc.ncbi.nlm.nih.gov/articles/PMC7661623/','Random prompts'],
+['Outpatient physicians: time in the patient record','Hours per 8 hours of scheduled patient time. 200,081 physicians using Epic, 2021–22.',[['Writing notes',2.3,'2.3 h'],['Chart review',1.1,'1.1 h'],['Orders',.8,'0.8 h'],['Inbox',.8,'0.8 h'],['Other',.8,'0.8 h']],3,'https://link.springer.com/article/10.1007/s11606-024-08930-4','System logs'],
+['Emergency nurses: share of observed time','Medians, so they do not add to 100%. One hospital, 23 sessions, 2019.',[['Patient record',27],['Direct care',25],['Personal time',17],['Indirect care',15],['Communication',6]],40,'https://pmc.ncbi.nlm.nih.gov/articles/PMC11216543/','Observed'],
+['Hospital ward nurses: where they spend the shift','767 nurses on 36 US wards logged their location at random prompts, 2005–06. Time in patient rooms was just under a third.',[['Nurse station',38.6],['Patient rooms',31,'<33%']],40,'https://pmc.ncbi.nlm.nih.gov/articles/PMC3037121','Random prompts']],
+office:[
+['Call center workers: share of the day','National Cornell survey of managers at about 470 US call centers, 2004. A manager estimate, not a measurement.',[['On phone and computer',75],['Everything else',25]],100,'https://uwua.net/wp-content/uploads/2017/01/us-call-center-industry-2004.pdf','Survey'],
+['Office clerks: share of the workday','30 women in four departments, about 10,000 checks. A 1958 thesis, so long before office computers.',[['Working',65,'~65%'],['Work delays',20,'~20%'],['Breaks and personal',15,'~15%']],100,'https://core.ac.uk/download/516439303.pdf','Observed']],
+care:[['Hospital nursing assistants: share of observed time','277 hours watching nurses and assistants at one Tennessee medical center, 2021–23, mostly day shifts.',[['Indirect care',34],['Daily living help',21],['Communication',16],['Direct care',13],['Idle or breaks',9],['Other tasks',7]],40,'https://pmc.ncbi.nlm.nih.gov/articles/PMC12767747/','Observed']],
+food:[
+['Waiters: share of time at busy meals','Two servers per restaurant in three New York State cities, published 1991. Leaves out other tasks on the floor.',[['With guests, mid-scale',35],['Off the floor, mid-scale',33,'~33%'],['With guests, family',29,'<29%'],['Off the floor, family',40,'>40%']],60,'https://scispace.com/pdf/assessing-customer-contact-work-sampling-in-restaurants-2qms9pim89.pdf','Observed'],
+['School kitchen staff: share of labor time','Six Ohio schools in the 1960s. Cleanup is not listed because its share could not be read.',[['Cooking',26],['Serving',23,'~23%'],['Side tasks',17],['Getting ready',7]],40,'https://files.eric.ed.gov/fulltext/ED071203.pdf','Observed']],
+construction:[['Construction crews: share of time on site','13 traditionally planned projects, from a study of 61 in the US, Canada, Europe and Asia, 2016–23.',[['Delays',39.7],['Hands-on work',34.9],['Support work',25.3]],60,'https://www.frontiersin.org/articles/10.3389/fbuil.2025.1621337/full','Observed']],
+cleaning:[['Hotel housekeepers: share of room-cleaning time','Video of only eight housekeepers at one hotel, 2013. Not neutral: the report disputes a safety citation against a similar hotel. Smaller tasks are not listed.',[['Making beds',24,'~24%'],['Walking',12,'~12%'],['Dusting',11,'~11%'],['Vacuuming',8,'~8%'],['Carrying linen',6,'~6%'],['Out of view',10,'~10%']],40,'https://www.dir.ca.gov/dosh/doshreg/Hotel-Housekeeping.CH-and-LA-Final-Report.pdf','Observed']],
+social:[['Child protection staff: share of the week','80 staff in Ramsey County, Minnesota, logged one week in 2008.',[['Documentation',29],['Work not tied to a case',25],['Contact with children, parents',18],['Contact with others',16],['Meetings and court',9],['Travel',3]],40,'https://cascw.umn.edu/wp-content/uploads/2014/08/CFA-TimeStudyHandout.pdf','Time diary']],
+science:[['University researchers: share of work time','Survey of about 13,000 lead researchers with federal grants, 2012. Includes engineers and medical researchers.',[['Research',49.8],['Other service',20.4],['Teaching',20.1],['Research service',9.7]],60,'https://osp.od.nih.gov/wp-content/uploads/SMRB_May_2014_2012_Faculty_Workload_Survey_Research_Report.pdf','Survey']],
+management:[['Managers at all levels: share of observed activity','248 US managers checked once an hour for two weeks, published 1988. The paper gives rough shares only.',[['Planning and control',33,'~⅓'],['Communication',31,'<⅓'],['Managing staff',20,'~⅕'],['Networking',20,'~⅕']],60,'https://scispace.com/pdf/successful-vs-effective-real-managers-2d621u6141.pdf','Observed'],
+['Chief executives: share of work time','27 heads of large companies, 13 weeks each, 2006–18. Kept by their assistants. Not typical of managers.',[['In meetings',72],['Alone',28]],100,'https://www.cnbc.com/2018/06/20/harvard-study-what-ceos-do-all-day.html','Time diary']],
+education:[['School teachers: share of time in the building','National survey of more than 1,300 teachers, 2022, commissioned by Merrimack College.',[['Teaching',46],['Everything else',54]],100,'https://www.edweek.org/teaching-learning/how-teachers-spend-their-time-a-breakdown/2022/04','Survey']],
+protective:[['Police patrol officers: share of the shift','Observers rode along on 163 shifts in Baltimore in 1999. The study gives a floor, not an exact split.',[['Answering calls',25,'<25%'],['Everything else',75,'>75%']],100,'https://ojp.gov/ncjrs/virtual-library/abstracts/managing-police-patrol-time-role-supervisor-directives','Observed']],
+computer:[['Developers at Microsoft: share of the workweek','Five of the 16 activities surveyed. 484 developers in the US and India, 8% response rate, 2024.',[['Meetings and messages',12],['Coding',11],['Debugging',9],['Design',6],['Code review',5]],20,'https://arxiv.org/html/2502.15287v1','Survey']],
+sales:[['Sales professionals: share of time','Vendor survey by Salesforce of 4,050 people in 22 countries, 2025. Not a study of shop workers.',[['Selling',40],['Everything else',60]],100,'https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/','Survey']],
+transport:[['Truck drivers: share of the workday','97 volunteer drivers, 2005–07, before electronic logs were required.',[['Driving',65.7],['Light work, such as paperwork',18.7],['Resting',11.5],['Heavy work, such as loading',4.1]],100,'https://rosap.ntl.bts.gov/view/dot/131/dot_131_DS1.pdf','Activity diary']],
+repair:[['Maintenance technicians: share of working time','Weak source: a 2012 trade article that gives no sample size.',[['Hands-on work',29],['Getting parts',23],['Waiting',17],['Travel',17],['Finding information',7],['Administration',7]],40,'https://www.equipmentworld.com/maintenance-25/','Method not stated']]};
+const T=G.reduce((s,g)=>s+g.v,0),HM=G.reduce((s,g)=>s+g.v*g.home,0)/T;
+const rank=[...G].sort((a,b)=>b.v-a.v),by=Object.fromEntries(G.map(g=>[g.id,g]));
+const mh=v=>Math.round(v/1e6)+'M',mm=v=>v>=1e6?(v/1e6).toFixed(1)+'M':Math.round(v/1e3)+'K',pc=v=>v<10?v.toFixed(1)+'%':Math.round(v)+'%';
+let layer='size',view='map',open=null,from=null;
+const small=()=>$('map').clientWidth<520;
+const minor=()=>rank.filter(g=>g.v/T<.025);
+// squarified treemap
+const sq=(items,x,y,w,h)=>{const out=[],tot=items.reduce((s,i)=>s+i.v,0),q=[...items].sort((a,b)=>b.v-a.v).map(i=>({i,a:i.v/tot*w*h}));
+const worst=(r,s)=>{const t=r.reduce((n,c)=>n+c.a,0);return Math.max(...r.map(c=>Math.max(s*s*c.a/(t*t),t*t/(s*s*c.a))))};
+while(q.length){const s=Math.min(w,h);let r=[q.shift()];while(q.length&&worst([...r,q[0]],s)<=worst(r,s))r.push(q.shift());
+const t=r.reduce((n,c)=>n+c.a,0),d=t/s;let o=0;for(const c of r){const l=c.a/d;out.push(w>=h?{i:c.i,x,y:y+o,w:d,h:l}:{i:c.i,x:x+o,y,w:l,h:d});o+=l}
+if(w>=h){x+=d;w-=d}else{y+=d;h-=d}}return out};
+const box=(r,o)=>{const g=2,w=Math.max(1,r.w-g),h=Math.max(1,r.h-g),c=w>210&&h>120?'big':w<118||h<52?'sm':'';const longest=Math.max(...o.t.split(' ').map(x=>x.length))*(c=='big'?11.5:c=='sm'?7:8.7);
+const per=c=='sm'?7.4:c=='big'?10.5:8.2,lines=Math.ceil(o.t.length*per/Math.max(1,w-14)),lh=c=='big'?24:18,fit=longest<w-9&&lines*lh+8<h,sub=o.s&&fit&&(lines+Math.ceil(o.s.length*7.2/Math.max(1,w-14)))*lh+14<h;
+const st=`left:${r.x}px;top:${r.y}px;width:${w}px;height:${h}px;--k:var(--${o.k})`,lab=esc(o.t+(o.s?', '+o.s:''));
+const inner=`${fit?`<span>${esc(o.t)}${sub?`<i>${esc(o.s)}</i>`:''}</span>`:''}`;
+return o.id?`<button type="button" class="p ${c} ${o.b?'blank':o.w?'thin':''}" data-id="${o.id}" aria-label="${lab}" title="${lab}" style="${st}">${inner}</button>`:`<div class="p ${c} ${o.b?'blank':o.w?'thin':''}" title="${lab}" style="${st}">${inner}</div>`};
+const cell=g=>{const o={id:g.id,t:g.n,k:g.k};if(layer=='known'){o.b=!S[g.id];o.w=S[g.id]&&!NEW.has(g.id);o.s=o.b?'':lvl(g.id)}else o.s=mh(g.v)+' hours';return o};
+const draw=anim=>{const m=$('map'),W=m.clientWidth,H=m.clientHeight;if(!W||!H)return;let html='';
+if(open&&open!='smaller'){const g=by[open],rest=g.jobs-g.top.reduce((s,t)=>s+t[1],0);
+html=sq([...g.top.map(t=>({v:t[1],t:t[0],s:mm(t[1])+' jobs'})),{v:rest,t:'All other jobs in this group',s:mm(rest)+' jobs',k:'line'}],0,0,W,H).map(r=>box(r,{t:r.i.t,s:r.i.s,k:r.i.k||g.k})).join('')}
+else if(open=='smaller')html=sq(minor(),0,0,W,H).map(r=>box(r,cell(r.i))).join('');
+else if(small()){const mi=minor(),v=mi.reduce((s,g)=>s+g.v,0);html=sq([...rank.filter(g=>!mi.includes(g)),{smaller:1,v}],0,0,W,H).map(r=>r.i.smaller?box(r,{id:'smaller',t:mi.length+' smaller groups',s:layer=='size'?mh(v)+' hours':'Tap to open',k:'line'}):box(r,cell(r.i))).join('')}
+else html=sq(Object.keys(K).map(k=>({k,v:G.filter(g=>g.k==k).reduce((s,g)=>s+g.v,0)})),0,0,W,H).map(d=>sq(G.filter(g=>g.k==d.i.k),d.x+2,d.y+2,d.w-4,d.h-4).map(r=>box(r,cell(r.i))).join('')).join('');
+m.innerHTML=`<div class="lay">${html}</div>`;
+if(anim&&from&&!matchMedia('(prefers-reduced-motion: reduce)').matches)m.firstChild.animate([{transform:`translate(${from.x}px,${from.y}px) scale(${from.w/W},${from.h/H})`,opacity:.4},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})};
+const list=()=>{const L=rank,mx=L[0].v;
+$('list').innerHTML=L.map(g=>`<li><button type="button" data-id="${g.id}" aria-current="${open==g.id}" style="--k:var(--${g.k})"><span>${esc(g.n)}</span><em class="${layer!='known'?'':!S[g.id]?'blank':NEW.has(g.id)?'':'thin'}" style="width:${100*g.v/mx}%"></em><b>${layer=='known'?lvl(g.id).split(/[ ,]/)[0]:mh(g.v)+' hrs'}</b></button></li>`).join('')};
+const day=g=>{const d=D[g.id],C=['c','a','b','d','e','line'];if(typeof d[1]=='number'){const t=S[g.id][d[1]];
+return `<section class="day"><h3>${esc(d[0])}'s day, timed</h3><div class="strip" aria-hidden="true">${t[2].map((r,i)=>`<i style="flex:${r[1]} 0 0;--k:var(--${C[i%6]})"></i>`).join('')}</div>${t[2].map((r,i)=>`<div class="g"><i style="--k:var(--${C[i%6]})"></i><span>${esc(r[0])}</span><b>${r[2]||r[1]+'%'}</b></div>`).join('')}<p>${esc(t[5])}. ${esc(t[1])} <a href="${t[4]}">Read the study</a></p></section>`}
+return `<section class="day"><h3>${esc(d[0])}'s day, described</h3><p>${S[g.id]?'No study found here times this whole job. These are':'No time study found. These are'} some of its main tasks, in no order and with no shares. <a href="https://www.onetonline.org/link/summary/${d[2]}.00">Full list</a></p><ul>${d[1].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`};
+const info=()=>{const g=by[open];if(!g){const w=rank[0];
+$('info').innerHTML=open=='smaller'?`<h2>Smaller groups</h2><p class="kind">Eight kinds of work, each under 2.5% of all hours. Tap one to look inside.</p>`:`<h2>The whole map</h2><p class="kind">All 22 occupation groups, 2025</p><div class="fig"><div><b>${(T/1e9).toFixed(1)}B</b><span>hours a week</span></div><div><b>158M</b><span>people at work</span></div><div><b>${pc(HM)}</b><span>of hours worked from home</span></div><div><b>${NEW.size} of 22</b><span>groups with recent, measured time data</span></div></div><h3>Largest plots</h3>${rank.slice(0,6).map(x=>`<div class="r"><span>${esc(x.n)}</span><em style="width:${100*x.v/w.v}%;background:var(--${x.k})"></em><b>${pc(100*x.v/T)}</b></div>`).join('')}`;return}
+$('info').innerHTML=`<h2>${esc(g.full)}</h2><p class="kind">${esc(K[g.k])}. Number ${rank.indexOf(g)+1} of 22 by hours.</p>${day(g)}
+<div class="fig"><div><b>${mh(g.v)}</b><span>hours a week, ${pc(100*g.v/T)} of the total</span></div><div><b>${mm(g.ppl)}</b><span>people at work</span></div><div><b>${g.wk.toFixed(1)}</b><span>hours in an average week</span></div><div><b>${pc(g.home)}</b><span>of hours worked from home</span></div><div><b>$${g.pay.toLocaleString('en-US')}</b><span>average yearly pay</span></div><div><b>${mm(g.jobs)}</b><span>jobs with an employer</span></div></div>
+${S[g.id]?(S[g.id].length>(typeof D[g.id][1]=='number'?1:0)?'<h3>Time studies</h3>':'')+S[g.id].filter((_,i)=>i!==D[g.id][1]).map(s=>`<div class="st"><b>${esc(s[0])}</b><p><strong>${esc(s[5])}.</strong> ${esc(s[1])} <a href="${s[4]}">Read the study</a></p>${s[2].map(r=>`<div class="r"><span>${esc(r[0])}</span><em style="width:${100*r[1]/s[3]}%"></em><b>${r[2]||r[1]+'%'}</b></div>`).join('')}</div>`).join(''):`<div class="void blank" aria-hidden="true"></div><p>Blank for now. Searches have not found a usable time study for this group that could be checked.</p>`}`};
+const NOTE={size:'Plot area is weekly hours. Color shows the broad kind of work, named when you open a plot.',known:'Full color: at least one study that measured time, with data from 2015 or later. Pale: only old, small or survey-based studies. Hatched: none found. Most studies cover one job, not the whole group.'};
+const render=anim=>{const z=!!open;$('map').hidden=view!='map';$('list').hidden=view!='list';$('crumb').hidden=!z||view!='map';
+$('where').textContent=by[open]?by[open].n:z?'Smaller groups':'';
+$('note').textContent=by[open]&&view=='map'?'Inside a plot, area is the number of jobs. The survey does not give hours for single jobs. Some large jobs are named; the rest are grouped.':NOTE[layer];
+for(const b of $('layers').children)b.setAttribute('aria-pressed',b.dataset.l==layer);for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v==view);
+if(view=='map')draw(anim);else list();info()};
+const go=(id,r)=>{from=r||null;const h=id?'#'+id:'';if(location.hash!=h&&(id||location.hash))location.hash=id||'map';else route()};
+const route=()=>{const h=location.hash.slice(1);open=by[h]||h=='smaller'?h:null;render(true);from=null};
+addEventListener('hashchange',route);
+$('map').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.getBoundingClientRect(),m=$('map').getBoundingClientRect();go(b.dataset.id,{x:p.left-m.left,y:p.top-m.top,w:p.width,h:p.height});$('back').focus({preventScroll:true})});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;go(id);document.querySelector(`#list [data-id="${id}"]`)?.focus({preventScroll:true});if(innerWidth<=860)$('info').scrollIntoView({block:'start'})});
+$('back').addEventListener('click',()=>go(small()&&by[open]&&minor().includes(by[open])?'smaller':null));
+$('layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layer=b.dataset.l;if(by[open]&&view=='map')go(null);else render()});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;render()});
+const find=()=>{const q=$('q').value.trim().toLowerCase(),h=$('hits');if(q.length<2){h.hidden=true;return}
+const r=[];for(const g of G){if((g.n+' '+g.full).toLowerCase().includes(q))r.push([g.full,'Group',g.id]);for(const t of g.top)if(t[0].toLowerCase().includes(q))r.push([t[0],g.n,g.id])}
+h.innerHTML=r.slice(0,6).map(x=>`<button type="button" data-id="${x[2]}">${esc(x[0])}<small>${esc(x[1])}</small></button>`).join('')||'<p>Not one of the jobs named here. Try a broader word.</p>';h.hidden=false};
+$('q').addEventListener('input',find);$('q').addEventListener('keydown',e=>{if(e.key=='Enter')$('hits').querySelector('button')?.click();if(e.key=='Escape')$('hits').hidden=true});
+$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('hits').hidden=true;$('q').value='';view='map';go(b.dataset.id)});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('hits').hidden=true});
+route();
+let lw=0;const ro=new ResizeObserver(()=>{const w=$('map').clientWidth;if(w&&w!=lw){lw=w;draw()}});ro.observe($('map'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+code,title,group,jobs,mean_pay,median_pay,mean_hourly_pay,onet_page
+11-1011,Chief Executives,11-0000,204350,269630,213990,129.63,yes
+11-1021,General and Operations Managers,11-0000,3503020,134940,105770,64.87,yes
+11-2011,Advertising and Promotions Managers,11-0000,21470,154280,133660,74.18,yes
+11-2021,Marketing Managers,11-0000,395240,177770,166790,85.47,yes
+11-2022,Sales Managers,11-0000,637080,164350,148270,79.02,yes
+11-2032,Public Relations Managers,11-0000,74850,164760,146910,79.21,yes
+11-2033,Fundraising Managers,11-0000,38810,140020,125470,67.32,yes
+11-3012,Administrative Services Managers,11-0000,263960,129870,114130,62.44,yes
+11-3013,Facilities Managers,11-0000,156180,116890,106660,56.2,yes
+11-3021,Computer and Information Systems Managers,11-0000,670570,192160,175140,92.39,yes
+11-3031,Financial Managers,11-0000,841710,186910,166570,89.86,yes
+11-3051,Industrial Production Managers,11-0000,246250,134170,126060,64.5,yes
+11-3061,Purchasing Managers,11-0000,84320,156360,148080,75.17,yes
+11-3071,"Transportation, Storage, and Distribution Managers",11-0000,221180,121600,107230,58.46,yes
+11-3111,Compensation and Benefits Managers,11-0000,22940,162640,149230,78.19,yes
+11-3121,Human Resources Managers,11-0000,220660,164230,149280,78.96,yes
+11-3131,Training and Development Managers,11-0000,48050,148370,133000,71.33,yes
+11-9013,"Farmers, Ranchers, and Other Agricultural Managers",11-0000,6500,99820,89900,47.99,yes
+11-9021,Construction Managers,11-0000,380360,124360,114990,59.79,yes
+11-9031,"Education and Childcare Administrators, Preschool and Daycare",11-0000,73660,64800,59300,31.15,yes
+11-9032,"Education Administrators, Kindergarten through Secondary",11-0000,328330,116100,105870,,yes
+11-9033,"Education Administrators, Postsecondary",11-0000,180470,126540,104590,60.84,yes
+11-9039,"Education Administrators, All Other",11-0000,55130,101900,95200,48.99,yes
+11-9041,Architectural and Engineering Managers,11-0000,220260,181540,171270,87.28,yes
+11-9051,Food Service Managers,11-0000,238430,74880,69390,36,yes
+11-9071,Gambling Managers,11-0000,5030,103050,93220,49.54,yes
+11-9072,"Entertainment and Recreation Managers, Except Gambling",11-0000,37980,89750,79520,43.15,yes
+11-9081,Lodging Managers,11-0000,42620,78740,69250,37.86,yes
+11-9111,Medical and Health Services Managers,11-0000,597080,140970,123860,67.77,yes
+11-9121,Natural Sciences Managers,11-0000,108690,180250,167220,86.66,yes
+11-9131,Postmasters and Mail Superintendents,11-0000,13810,97360,96660,46.81,yes
+11-9141,"Property, Real Estate, and Community Association Managers",11-0000,311180,83710,69990,40.25,yes
+11-9151,Social and Community Service Managers,11-0000,209330,88880,80390,42.73,yes
+11-9161,Emergency Management Directors,11-0000,13500,102420,93330,49.24,yes
+11-9171,Funeral Home Managers,11-0000,13910,92840,78790,44.63,yes
+11-9179,"Personal Service Managers, All Other",11-0000,10450,78190,69770,37.59,yes
+11-9199,"Managers, All Other",11-0000,622190,153890,141900,73.99,yes
+13-1011,"Agents and Business Managers of Artists, Performers, and Athletes",13-0000,12620,141580,82890,68.07,yes
+13-1020,Buyers and Purchasing Agents,13-0000,491430,83770,77710,40.27,no
+13-1031,"Claims Adjusters, Examiners, and Investigators",13-0000,324230,80470,78000,38.69,yes
+13-1032,"Insurance Appraisers, Auto Damage",13-0000,11560,78900,78240,37.93,yes
+13-1041,Compliance Officers,13-0000,417070,88400,80730,42.5,yes
+13-1051,Cost Estimators,13-0000,224220,85390,78740,41.06,yes
+13-1071,Human Resources Specialists,13-0000,912430,81990,75940,39.42,yes
+13-1074,Farm Labor Contractors,13-0000,310,58470,58460,28.11,yes
+13-1075,Labor Relations Specialists,13-0000,64810,98720,95420,47.46,yes
+13-1081,Logisticians,13-0000,251040,89730,82320,43.14,yes
+13-1082,Project Management Specialists,13-0000,1066670,110740,102320,53.24,yes
+13-1111,Management Analysts,13-0000,898280,113790,101860,54.71,yes
+13-1121,"Meeting, Convention, and Event Planners",13-0000,142860,66520,61160,31.98,yes
+13-1131,Fundraisers,13-0000,111040,77200,72550,37.12,yes
+13-1141,"Compensation, Benefits, and Job Analysis Specialists",13-0000,112380,84330,78210,40.54,yes
+13-1151,Training and Development Specialists,13-0000,458300,75550,69280,36.32,yes
+13-1161,Market Research Analysts and Marketing Specialists,13-0000,899580,89490,78760,43.03,yes
+13-1199,"Business Operations Specialists, All Other",13-0000,1087090,93970,83050,45.18,yes
+13-2011,Accountants and Auditors,13-0000,1449500,94750,83680,45.56,yes
+13-2020,Property Appraisers and Assessors,13-0000,57070,75770,67960,36.43,no
+13-2031,Budget Analysts,13-0000,47160,96370,91640,46.33,yes
+13-2041,Credit Analysts,13-0000,64390,100850,83510,48.49,yes
+13-2051,Financial and Investment Analysts,13-0000,361980,116800,102740,56.15,yes
+13-2052,Personal Financial Advisors,13-0000,266800,156670,105070,75.32,yes
+13-2053,Insurance Underwriters,13-0000,105420,93700,81370,45.05,yes
+13-2054,Financial Risk Specialists,13-0000,63850,124420,117330,59.82,yes
+13-2061,Financial Examiners,13-0000,67830,106240,94160,51.08,yes
+13-2071,Credit Counselors,13-0000,27770,57210,52230,27.51,yes
+13-2072,Loan Officers,13-0000,274330,87790,76690,42.21,yes
+13-2081,"Tax Examiners and Collectors, and Revenue Agents",13-0000,56610,70520,62370,33.91,yes
+13-2082,Tax Preparers,13-0000,76480,60930,54920,29.3,yes
+13-2099,"Financial Specialists, All Other",13-0000,132130,93810,81100,45.1,yes
+15-1211,Computer Systems Analysts,15-0000,519530,114610,105850,55.1,yes
+15-1212,Information Security Analysts,15-0000,190650,132510,129180,63.71,yes
+15-1221,Computer and Information Research Scientists,15-0000,37200,153930,140300,74,yes
+15-1231,Computer Network Support Specialists,15-0000,146190,81870,76220,39.36,yes
+15-1232,Computer User Support Specialists,15-0000,717190,67330,61860,32.37,yes
+15-1241,Computer Network Architects,15-0000,179740,139580,134050,67.11,yes
+15-1242,Database Administrators,15-0000,69990,110090,104620,52.93,yes
+15-1243,Database Architects,15-0000,67140,144440,139500,69.44,yes
+15-1244,Network and Computer Systems Administrators,15-0000,314340,103680,99130,49.85,yes
+15-1251,Computer Programmers,15-0000,92230,105170,100390,50.56,yes
+15-1252,Software Developers,15-0000,1687890,148100,135980,71.2,yes
+15-1253,Software Quality Assurance Analysts and Testers,15-0000,186740,111490,104300,53.6,yes
+15-1254,Web Developers,15-0000,70190,98770,92650,47.49,yes
+15-1255,Web and Digital Interface Designers,15-0000,113330,117490,104000,56.49,yes
+15-1299,"Computer Occupations, All Other",15-0000,435370,122230,116580,58.77,yes
+15-2011,Actuaries,15-0000,26670,141480,130000,68.02,yes
+15-2021,Mathematicians,15-0000,2030,129260,126710,62.15,yes
+15-2031,Operations Research Analysts,15-0000,108510,99730,88940,47.95,yes
+15-2041,Statisticians,15-0000,29030,115700,105650,55.63,yes
+15-2051,Data Scientists,15-0000,262440,126800,120230,60.96,yes
+15-2099,"Mathematical Science Occupations, All Other",15-0000,3720,91550,81490,44.02,yes
+17-1011,"Architects, Except Landscape and Naval",17-0000,106770,106260,99280,51.09,yes
+17-1012,Landscape Architects,17-0000,19600,88780,79870,42.68,yes
+17-1021,Cartographers and Photogrammetrists,17-0000,14260,86690,81390,41.68,yes
+17-1022,Surveyors,17-0000,50830,80570,75440,38.73,yes
+17-2011,Aerospace Engineers,17-0000,67710,142060,134960,68.3,yes
+17-2021,Agricultural Engineers,17-0000,1480,108230,98590,52.04,yes
+17-2031,Bioengineers and Biomedical Engineers,17-0000,23480,116890,109370,56.2,yes
+17-2041,Chemical Engineers,17-0000,21070,129980,125040,62.49,yes
+17-2051,Civil Engineers,17-0000,367840,108670,100840,52.24,yes
+17-2061,Computer Hardware Engineers,17-0000,76660,162670,161740,78.21,yes
+17-2071,Electrical Engineers,17-0000,198750,125100,120630,60.15,yes
+17-2072,"Electronics Engineers, Except Computer",17-0000,96900,137280,130220,66,yes
+17-2081,Environmental Engineers,17-0000,38340,112910,107110,54.29,yes
+17-2111,"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",17-0000,21450,119770,115160,57.58,yes
+17-2112,Industrial Engineers,17-0000,365740,109900,102440,52.84,yes
+17-2121,Marine Engineers and Naval Architects,17-0000,8250,124180,112230,59.7,yes
+17-2131,Materials Engineers,17-0000,22770,120250,112860,57.81,yes
+17-2141,Mechanical Engineers,17-0000,296810,113610,104110,54.62,yes
+17-2151,"Mining and Geological Engineers, Including Mining Safety Engineers",17-0000,6080,115410,106220,55.49,yes
+17-2161,Nuclear Engineers,17-0000,15280,140420,133970,67.51,yes
+17-2171,Petroleum Engineers,17-0000,18060,157150,144910,75.55,yes
+17-2199,"Engineers, All Other",17-0000,154070,125330,122930,60.26,yes
+17-3011,Architectural and Civil Drafters,17-0000,103700,70740,66150,34.01,yes
+17-3012,Electrical and Electronics Drafters,17-0000,17920,81280,76870,39.08,yes
+17-3013,Mechanical Drafters,17-0000,39960,75060,71550,36.09,yes
+17-3019,"Drafters, All Other",17-0000,14470,68250,63520,32.81,yes
+17-3021,Aerospace Engineering and Operations Technologists and Technicians,17-0000,11280,91310,82890,43.9,yes
+17-3022,Civil Engineering Technologists and Technicians,17-0000,68520,68990,64950,33.17,yes
+17-3023,Electrical and Electronic Engineering Technologists and Technicians,17-0000,95130,80680,78190,38.79,yes
+17-3024,Electro-Mechanical and Mechatronics Technologists and Technicians,17-0000,15520,76420,73900,36.74,yes
+17-3025,Environmental Engineering Technologists and Technicians,17-0000,12190,64870,59920,31.19,yes
+17-3026,Industrial Engineering Technologists and Technicians,17-0000,75570,70700,66120,33.99,yes
+17-3027,Mechanical Engineering Technologists and Technicians,17-0000,36190,76380,74510,36.72,yes
+17-3028,Calibration Technologists and Technicians,17-0000,16540,74170,67820,35.66,yes
+17-3029,"Engineering Technologists and Technicians, Except Drafters, All Other",17-0000,59930,80960,78350,38.93,yes
+17-3031,Surveying and Mapping Technicians,17-0000,58010,58000,54240,27.89,yes
+19-1011,Animal Scientists,19-0000,3100,88350,68940,42.48,yes
+19-1012,Food Scientists and Technologists,19-0000,13060,95360,88720,45.85,yes
+19-1013,Soil and Plant Scientists,19-0000,15730,87720,78850,42.17,yes
+19-1021,Biochemists and Biophysicists,19-0000,33830,129840,127410,62.43,yes
+19-1022,Microbiologists,19-0000,18940,97600,87990,46.92,yes
+19-1023,Zoologists and Wildlife Biologists,19-0000,18120,83020,76780,39.91,yes
+19-1029,"Biological Scientists, All Other",19-0000,55850,106330,98920,51.12,yes
+19-1031,Conservation Scientists,19-0000,25950,77130,73010,37.08,yes
+19-1032,Foresters,19-0000,10430,79170,76400,38.06,yes
+19-1041,Epidemiologists,19-0000,12090,97890,87220,47.06,yes
+19-1042,"Medical Scientists, Except Epidemiologists",19-0000,172340,116840,103410,56.18,yes
+19-1099,"Life Scientists, All Other",19-0000,7460,107860,93750,51.86,yes
+19-2011,Astronomers,19-0000,2120,132920,128820,63.91,yes
+19-2012,Physicists,19-0000,20430,171180,172250,82.3,yes
+19-2021,Atmospheric and Space Scientists,19-0000,10000,106110,99070,51.01,yes
+19-2031,Chemists,19-0000,82770,100450,91240,48.29,yes
+19-2032,Materials Scientists,19-0000,8470,126180,117790,60.67,yes
+19-2041,"Environmental Scientists and Specialists, Including Health",19-0000,89250,91680,82220,44.08,yes
+19-2042,"Geoscientists, Except Hydrologists and Geographers",19-0000,23470,116150,101920,55.84,yes
+19-2043,Hydrologists,19-0000,5850,103600,96600,49.81,yes
+19-2099,"Physical Scientists, All Other",19-0000,22300,129230,122570,62.13,yes
+19-3011,Economists,19-0000,17790,142130,124720,68.33,yes
+19-3022,Survey Researchers,19-0000,8290,79580,69460,38.26,yes
+19-3032,Industrial-Organizational Psychologists,19-0000,790,170230,193950,81.84,yes
+19-3033,Clinical and Counseling Psychologists,19-0000,75990,112750,100580,54.21,yes
+19-3034,School Psychologists,19-0000,63940,99160,95990,47.67,yes
+19-3039,"Psychologists, All Other",19-0000,18820,111210,110840,53.47,yes
+19-3041,Sociologists,19-0000,2260,114920,106030,55.25,yes
+19-3051,Urban and Regional Planners,19-0000,44230,94750,89320,45.55,yes
+19-3091,Anthropologists and Archeologists,19-0000,8990,75620,70770,36.35,yes
+19-3092,Geographers,19-0000,1400,102350,102040,49.21,yes
+19-3093,Historians,19-0000,3450,81240,76750,39.06,yes
+19-3094,Political Scientists,19-0000,5540,142510,142080,68.51,yes
+19-3099,"Social Scientists and Related Workers, All Other",19-0000,37100,107690,101110,51.78,yes
+19-4012,Agricultural Technicians,19-0000,15130,53840,49630,25.89,yes
+19-4013,Food Science Technicians,19-0000,14600,56660,52130,27.24,yes
+19-4021,Biological Technicians,19-0000,69620,61380,57510,29.51,yes
+19-4031,Chemical Technicians,19-0000,57540,63900,60390,30.72,yes
+19-4042,"Environmental Science and Protection Technicians, Including Health",19-0000,34670,60800,55090,29.23,yes
+19-4043,"Geological Technicians, Except Hydrologic Technicians",19-0000,6980,61870,53350,29.75,yes
+19-4044,Hydrologic Technicians,19-0000,2840,69530,64790,33.43,yes
+19-4051,Nuclear Technicians,19-0000,6470,108940,110240,52.37,yes
+19-4061,Social Science Research Assistants,19-0000,30640,66140,61990,31.8,yes
+19-4071,Forest and Conservation Technicians,19-0000,30410,59060,54560,28.39,yes
+19-4092,Forensic Science Technicians,19-0000,19120,79200,72060,38.08,yes
+19-4099,"Life, Physical, and Social Science Technicians, All Other",19-0000,73910,66280,62280,31.86,yes
+19-5011,Occupational Health and Safety Specialists,19-0000,140610,93860,90150,45.12,yes
+19-5012,Occupational Health and Safety Technicians,19-0000,30590,68120,61560,32.75,yes
+21-1012,"Educational, Guidance, and Career Counselors and Advisors",21-0000,353310,71430,64330,34.34,yes
+21-1013,Marriage and Family Therapists,21-0000,66740,76960,66940,37,yes
+21-1015,Rehabilitation Counselors,21-0000,94740,51820,46850,24.91,yes
+21-1018,"Substance Abuse, Behavioral Disorder, and Mental Health Counselors",21-0000,491930,64440,59350,30.98,no
+21-1019,"Counselors, All Other",21-0000,28580,58210,50860,27.99,yes
+21-1021,"Child, Family, and School Social Workers",21-0000,392550,64000,59550,30.77,yes
+21-1022,Healthcare Social Workers,21-0000,187630,71790,67880,34.51,yes
+21-1023,Mental Health and Substance Abuse Social Workers,21-0000,132810,68030,60280,32.71,yes
+21-1029,"Social Workers, All Other",21-0000,62930,75910,71900,36.5,yes
+21-1091,Health Education Specialists,21-0000,65690,73280,64070,35.23,yes
+21-1092,Probation Officers and Correctional Treatment Specialists,21-0000,89390,73130,66270,35.16,yes
+21-1093,Social and Human Service Assistants,21-0000,437860,47690,45930,22.93,yes
+21-1094,Community Health Workers,21-0000,61660,56180,51850,27.01,yes
+21-1099,"Community and Social Service Specialists, All Other",21-0000,107730,59590,56730,28.65,yes
+21-2011,Clergy,21-0000,57200,66860,60810,32.15,yes
+21-2021,"Directors, Religious Activities and Education",21-0000,22160,62100,52100,29.86,yes
+21-2099,"Religious Workers, All Other",21-0000,15760,53870,45280,25.9,yes
+23-1011,Lawyers,23-0000,754500,185840,159670,89.35,yes
+23-1012,Judicial Law Clerks,23-0000,13290,72950,64920,35.07,yes
+23-1021,"Administrative Law Judges, Adjudicators, and Hearing Officers",23-0000,16370,125990,117860,60.57,yes
+23-1022,"Arbitrators, Mediators, and Conciliators",23-0000,9210,91010,75530,43.76,yes
+23-1023,"Judges, Magistrate Judges, and Magistrates",23-0000,24030,143830,153990,69.15,yes
+23-2011,Paralegals and Legal Assistants,23-0000,392880,69700,62890,33.51,yes
+23-2093,"Title Examiners, Abstractors, and Searchers",23-0000,48580,62350,58650,29.97,yes
+23-2099,"Legal Support Workers, All Other",23-0000,46760,89660,72110,43.1,yes
+25-1011,"Business Teachers, Postsecondary",25-0000,82150,114720,99080,,yes
+25-1021,"Computer Science Teachers, Postsecondary",25-0000,35480,104420,96980,,yes
+25-1022,"Mathematical Science Teachers, Postsecondary",25-0000,47670,91550,79940,,yes
+25-1031,"Architecture Teachers, Postsecondary",25-0000,7700,101250,96870,,yes
+25-1032,"Engineering Teachers, Postsecondary",25-0000,40270,124520,109270,,yes
+25-1041,"Agricultural Sciences Teachers, Postsecondary",25-0000,8920,102050,98700,,yes
+25-1042,"Biological Science Teachers, Postsecondary",25-0000,50190,102840,84620,,yes
+25-1043,"Forestry and Conservation Science Teachers, Postsecondary",25-0000,1520,102450,101420,,yes
+25-1051,"Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",25-0000,9900,116020,103170,,yes
+25-1052,"Chemistry Teachers, Postsecondary",25-0000,19980,105210,93250,,yes
+25-1053,"Environmental Science Teachers, Postsecondary",25-0000,6690,103610,94980,,yes
+25-1054,"Physics Teachers, Postsecondary",25-0000,13090,111460,100310,,yes
+25-1061,"Anthropology and Archeology Teachers, Postsecondary",25-0000,5240,106880,99650,,yes
+25-1062,"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",25-0000,11300,98330,85020,,yes
+25-1063,"Economics Teachers, Postsecondary",25-0000,11560,138850,123920,,yes
+25-1064,"Geography Teachers, Postsecondary",25-0000,3330,102350,97590,,yes
+25-1065,"Political Science Teachers, Postsecondary",25-0000,16970,108100,98070,,yes
+25-1066,"Psychology Teachers, Postsecondary",25-0000,41530,93860,80340,,yes
+25-1067,"Sociology Teachers, Postsecondary",25-0000,11850,96980,84290,,yes
+25-1069,"Social Sciences Teachers, Postsecondary, All Other",25-0000,16580,88390,72990,,yes
+25-1071,"Health Specialties Teachers, Postsecondary",25-0000,221270,147570,107310,,yes
+25-1072,"Nursing Instructors and Teachers, Postsecondary",25-0000,77960,86410,80250,,yes
+25-1081,"Education Teachers, Postsecondary",25-0000,60830,79350,75350,,yes
+25-1082,"Library Science Teachers, Postsecondary",25-0000,3630,88110,80340,,yes
+25-1111,"Criminal Justice and Law Enforcement Teachers, Postsecondary",25-0000,13150,87550,76590,,yes
+25-1112,"Law Teachers, Postsecondary",25-0000,20060,144770,128500,,yes
+25-1113,"Social Work Teachers, Postsecondary",25-0000,12610,83940,77570,,yes
+25-1121,"Art, Drama, and Music Teachers, Postsecondary",25-0000,93560,94700,78620,,yes
+25-1122,"Communications Teachers, Postsecondary",25-0000,29420,90010,78580,,yes
+25-1123,"English Language and Literature Teachers, Postsecondary",25-0000,57720,89580,78760,,yes
+25-1124,"Foreign Language and Literature Teachers, Postsecondary",25-0000,19830,89990,79350,,yes
+25-1125,"History Teachers, Postsecondary",25-0000,18790,96580,83820,,yes
+25-1126,"Philosophy and Religion Teachers, Postsecondary",25-0000,20460,92040,80260,,yes
+25-1192,"Family and Consumer Sciences Teachers, Postsecondary",25-0000,2770,81940,75870,,yes
+25-1193,"Recreation and Fitness Studies Teachers, Postsecondary",25-0000,12630,86620,77270,,yes
+25-1194,"Career/Technical Education Teachers, Postsecondary",25-0000,114110,72060,63820,34.64,yes
+25-1199,"Postsecondary Teachers, All Other",25-0000,149840,90630,77640,,yes
+25-2011,"Preschool Teachers, Except Special Education",25-0000,478780,43030,38140,20.69,yes
+25-2012,"Kindergarten Teachers, Except Special Education",25-0000,108870,69370,62680,,yes
+25-2021,"Elementary School Teachers, Except Special Education",25-0000,1388390,72650,63970,,yes
+25-2022,"Middle School Teachers, Except Special and Career/Technical Education",25-0000,620090,72030,64370,,yes
+25-2023,"Career/Technical Education Teachers, Middle School",25-0000,16870,71590,65030,,yes
+25-2031,"Secondary School Teachers, Except Special and Career/Technical Education",25-0000,1065210,76320,72040,,yes
+25-2032,"Career/Technical Education Teachers, Secondary School",25-0000,111420,72680,66270,,yes
+25-2051,"Special Education Teachers, Preschool",25-0000,29510,76380,64830,,yes
+25-2052,"Special Education Teachers, Kindergarten and Elementary School",25-0000,260870,72650,65120,,no
+25-2057,"Special Education Teachers, Middle School",25-0000,95200,73780,66810,,yes
+25-2058,"Special Education Teachers, Secondary School",25-0000,163930,77260,74260,,yes
+25-2059,"Special Education Teachers, All Other",25-0000,33930,79750,76580,,yes
+25-3011,"Adult Basic Education, Adult Secondary Education, and English as a Second Language Instructors",25-0000,37310,65860,61540,31.66,yes
+25-3021,Self-Enrichment Teachers,25-0000,332110,54740,46800,26.32,yes
+25-3031,"Substitute Teachers, Short-Term",25-0000,524770,46420,41670,22.32,yes
+25-3041,Tutors,25-0000,175070,48050,43350,23.1,yes
+25-3099,"Teachers and Instructors, All Other",25-0000,113790,73880,66140,,yes
+25-4011,Archivists,25-0000,7970,70640,64550,33.96,yes
+25-4012,Curators,25-0000,12150,71560,63420,34.4,yes
+25-4013,Museum Technicians and Conservators,25-0000,12310,57410,51440,27.6,yes
+25-4022,Librarians and Media Collections Specialists,25-0000,133790,72840,68270,35.02,yes
+25-4031,Library Technicians,25-0000,68690,45500,44580,21.88,yes
+25-9021,Farm and Home Management Educators,25-0000,8220,61060,60220,29.35,yes
+25-9031,Instructional Coordinators,25-0000,227760,80920,77440,38.9,yes
+25-9044,"Teaching Assistants, Postsecondary",25-0000,164090,47670,42910,,yes
+25-9045,"Teaching Assistants, Except Postsecondary",25-0000,1420350,38290,36780,,no
+25-9099,"Educational Instruction and Library Workers, All Other",25-0000,118590,59060,50890,28.39,yes
+27-1011,Art Directors,27-0000,53070,129440,114850,62.23,yes
+27-1012,Craft Artists,27-0000,4580,49740,46080,23.91,yes
+27-1013,"Fine Artists, Including Painters, Sculptors, and Illustrators",27-0000,11220,73150,55490,35.17,yes
+27-1014,Special Effects Artists and Animators,27-0000,19970,112870,102030,54.27,yes
+27-1019,"Artists and Related Workers, All Other",27-0000,6930,80530,71240,38.72,yes
+27-1021,Commercial and Industrial Designers,27-0000,33490,93260,83910,44.84,yes
+27-1022,Fashion Designers,27-0000,21450,91230,80960,43.86,yes
+27-1023,Floral Designers,27-0000,40590,39520,37360,19,yes
+27-1024,Graphic Designers,27-0000,197830,70560,62960,33.92,yes
+27-1025,Interior Designers,27-0000,71500,74540,67190,35.84,yes
+27-1026,Merchandise Displayers and Window Trimmers,27-0000,165220,42830,39390,20.59,yes
+27-1027,Set and Exhibit Designers,27-0000,10630,83160,75240,39.98,yes
+27-1029,"Designers, All Other",27-0000,9480,79090,64950,38.02,yes
+27-2011,Actors,27-0000,55000,,,58.29,yes
+27-2012,Producers and Directors,27-0000,143120,113300,90360,54.47,yes
+27-2021,Athletes and Sports Competitors,27-0000,15070,206180,66710,,yes
+27-2022,Coaches and Scouts,27-0000,248950,60160,47320,,yes
+27-2023,"Umpires, Referees, and Other Sports Officials",27-0000,15780,53010,40710,,yes
+27-2031,Dancers,27-0000,8130,,,30.83,yes
+27-2032,Choreographers,27-0000,2860,73100,55310,35.14,yes
+27-2041,Music Directors and Composers,27-0000,12540,90470,73710,43.5,yes
+27-2042,Musicians and Singers,27-0000,36180,,,60.46,yes
+27-2091,"Disc Jockeys, Except Radio",27-0000,7920,,,32.57,yes
+27-2099,"Entertainers and Performers, Sports and Related Workers, All Other",27-0000,16550,,,30.7,yes
+27-3011,Broadcast Announcers and Radio Disc Jockeys,27-0000,21240,78720,47340,37.85,yes
+27-3023,"News Analysts, Reporters, and Journalists",27-0000,39250,102460,62200,49.26,yes
+27-3031,Public Relations Specialists,27-0000,283380,84120,74750,40.44,yes
+27-3041,Editors,27-0000,91690,90060,77920,43.3,yes
+27-3042,Technical Writers,27-0000,45500,96970,90390,46.62,yes
+27-3043,Writers and Authors,27-0000,47940,86090,76910,41.39,yes
+27-3091,Interpreters and Translators,27-0000,52060,66360,60170,31.9,yes
+27-3092,Court Reporters and Simultaneous Captioners,27-0000,12870,78760,72420,37.86,yes
+27-3099,"Media and Communication Workers, All Other",27-0000,19590,83860,73620,40.32,yes
+27-4011,Audio and Video Technicians,27-0000,70230,64630,58100,31.07,yes
+27-4012,Broadcast Technicians,27-0000,21110,67960,59570,32.68,yes
+27-4014,Sound Engineering Technicians,27-0000,13080,81390,73130,39.13,yes
+27-4015,Lighting Technicians,27-0000,8900,78380,68060,37.68,yes
+27-4021,Photographers,27-0000,51760,55410,44660,26.64,yes
+27-4031,"Camera Operators, Television, Video, and Film",27-0000,21550,83210,74990,40.01,yes
+27-4032,Film and Video Editors,27-0000,25610,86130,75420,41.41,yes
+27-4099,"Media and Communication Equipment Workers, All Other",27-0000,12450,81040,70720,38.96,yes
+29-1011,Chiropractors,29-0000,39630,90520,79200,43.52,yes
+29-1021,"Dentists, General",29-0000,124390,191350,170950,91.99,yes
+29-1022,Oral and Maxillofacial Surgeons,29-0000,4910,346490,352220,166.58,yes
+29-1023,Orthodontists,29-0000,6210,259400,289140,124.71,yes
+29-1024,Prosthodontists,29-0000,870,268630,311180,129.15,yes
+29-1029,"Dentists, All Other Specialists",29-0000,5230,247930,224990,119.2,yes
+29-1031,Dietitians and Nutritionists,29-0000,77570,77130,76400,37.08,yes
+29-1041,Optometrists,29-0000,42790,141550,136570,68.05,yes
+29-1051,Pharmacists,29-0000,321970,140920,140910,67.75,yes
+29-1071,Physician Assistants,29-0000,162150,141280,135880,67.92,yes
+29-1081,Podiatrists,29-0000,9680,175480,160300,84.37,yes
+29-1122,Occupational Therapists,29-0000,162450,101280,100330,48.69,yes
+29-1123,Physical Therapists,29-0000,267330,105280,102760,50.62,yes
+29-1124,Radiation Therapists,29-0000,17070,114990,105310,55.28,yes
+29-1125,Recreational Therapists,29-0000,14930,67630,61960,32.52,yes
+29-1126,Respiratory Therapists,29-0000,139790,87300,82280,41.97,yes
+29-1127,Speech-Language Pathologists,29-0000,183390,98170,97870,47.2,yes
+29-1128,Exercise Physiologists,29-0000,8560,60940,59460,29.3,yes
+29-1129,"Therapists, All Other",29-0000,22640,90420,77930,43.47,yes
+29-1131,Veterinarians,29-0000,83900,142680,130100,68.6,yes
+29-1141,Registered Nurses,29-0000,3379720,101420,97550,48.76,yes
+29-1151,Nurse Anesthetists,29-0000,51840,248320,236590,119.38,yes
+29-1161,Nurse Midwives,29-0000,7920,136980,134040,65.86,yes
+29-1171,Nurse Practitioners,29-0000,323040,137300,132300,66.01,yes
+29-1181,Audiologists,29-0000,13660,97740,95780,46.99,yes
+29-1211,Anesthesiologists,29-0000,38760,360570,391490,173.35,yes
+29-1212,Cardiologists,29-0000,17290,454940,496010,218.72,yes
+29-1213,Dermatologists,29-0000,11370,323530,328730,155.55,yes
+29-1214,Emergency Medicine Physicians,29-0000,32880,317480,335550,152.64,yes
+29-1215,Family Medicine Physicians,29-0000,107510,255820,244180,122.99,yes
+29-1216,General Internal Medicine Physicians,29-0000,67150,267200,256560,128.46,yes
+29-1217,Neurologists,29-0000,10590,267630,248560,128.67,yes
+29-1218,Obstetricians and Gynecologists,29-0000,21260,279040,292910,134.16,yes
+29-1221,"Pediatricians, General",29-0000,39390,212110,210040,101.98,yes
+29-1222,"Physicians, Pathologists",29-0000,11110,285420,312400,137.22,yes
+29-1223,Psychiatrists,29-0000,27980,269940,281870,129.78,yes
+29-1224,Radiologists,29-0000,26770,381530,420860,183.43,yes
+29-1229,"Physicians, All Other",29-0000,342720,262040,265930,125.98,yes
+29-1241,"Ophthalmologists, Except Pediatric",29-0000,8950,304650,300080,146.47,yes
+29-1242,"Orthopedic Surgeons, Except Pediatric",29-0000,14100,373570,358550,179.6,yes
+29-1243,Pediatric Surgeons,29-0000,1190,502050,559030,241.37,yes
+29-1249,"Surgeons, All Other",29-0000,25140,373930,414010,179.78,yes
+29-1291,Acupuncturists,29-0000,7830,87020,76040,41.84,yes
+29-1292,Dental Hygienists,29-0000,222740,98990,98100,47.59,yes
+29-1299,"Healthcare Diagnosing or Treating Practitioners, All Other",29-0000,28630,127660,115210,61.38,yes
+29-2010,Clinical Laboratory Technologists and Technicians,29-0000,332940,67350,62930,32.38,no
+29-2031,Cardiovascular Technologists and Technicians,29-0000,62960,76940,74310,36.99,yes
+29-2032,Diagnostic Medical Sonographers,29-0000,90160,97240,96590,46.75,yes
+29-2033,Nuclear Medicine Technologists,29-0000,17080,105160,101370,50.56,yes
+29-2034,Radiologic Technologists and Technicians,29-0000,230490,83840,80110,40.31,yes
+29-2035,Magnetic Resonance Imaging Technologists,29-0000,43390,96120,95480,46.21,yes
+29-2036,Medical Dosimetrists,29-0000,3410,148500,147470,71.4,yes
+29-2042,Emergency Medical Technicians,29-0000,180510,46830,44470,22.52,yes
+29-2043,Paramedics,29-0000,100610,63360,60600,30.46,yes
+29-2051,Dietetic Technicians,29-0000,31560,40630,37640,19.54,yes
+29-2052,Pharmacy Technicians,29-0000,471680,46620,45750,22.41,yes
+29-2053,Psychiatric Technicians,29-0000,156960,46610,45130,22.41,yes
+29-2055,Surgical Technologists,29-0000,117460,68710,64650,33.03,yes
+29-2056,Veterinary Technologists and Technicians,29-0000,129140,49120,47380,23.61,yes
+29-2057,Ophthalmic Medical Technicians,29-0000,71010,47060,45570,22.63,yes
+29-2061,Licensed Practical and Licensed Vocational Nurses,29-0000,648410,67050,64400,32.24,yes
+29-2072,Medical Records Specialists,29-0000,194720,56790,51140,27.3,yes
+29-2081,"Opticians, Dispensing",29-0000,73530,51770,47260,24.89,yes
+29-2091,Orthotists and Prosthetists,29-0000,9390,83740,81110,40.26,yes
+29-2092,Hearing Aid Specialists,29-0000,11270,66370,65160,31.91,yes
+29-2099,"Health Technologists and Technicians, All Other",29-0000,182610,58710,50290,28.23,yes
+29-9021,Health Information Technologists and Medical Registrars,29-0000,38100,74970,68020,36.04,yes
+29-9091,Athletic Trainers,29-0000,30500,66620,62520,,yes
+29-9092,Genetic Counselors,29-0000,3740,104620,100040,50.3,yes
+29-9093,Surgical Assistants,29-0000,22270,72710,66800,34.96,yes
+29-9099,"Healthcare Practitioners and Technical Workers, All Other",29-0000,35010,76720,65790,36.89,yes
+31-1120,Home Health and Personal Care Aides,31-0000,4305810,36120,35800,17.36,no
+31-1131,Nursing Assistants,31-0000,1448910,42700,42260,20.53,yes
+31-1132,Orderlies,31-0000,52440,40660,38290,19.55,yes
+31-1133,Psychiatric Aides,31-0000,35520,45690,44910,21.97,yes
+31-2011,Occupational Therapy Assistants,31-0000,51290,70710,72300,33.99,yes
+31-2012,Occupational Therapy Aides,31-0000,4310,44110,39160,21.21,yes
+31-2021,Physical Therapist Assistants,31-0000,112430,68730,68380,33.04,yes
+31-2022,Physical Therapist Aides,31-0000,48150,36430,35240,17.52,yes
+31-9011,Massage Therapists,31-0000,98790,63830,58450,30.69,yes
+31-9091,Dental Assistants,31-0000,387790,50200,48070,24.13,yes
+31-9092,Medical Assistants,31-0000,817870,46120,45690,22.17,yes
+31-9093,Medical Equipment Preparers,31-0000,77420,50510,47700,24.28,yes
+31-9094,Medical Transcriptionists,31-0000,41550,41710,40410,20.05,yes
+31-9095,Pharmacy Aides,31-0000,39530,40450,37680,19.45,yes
+31-9096,Veterinary Assistants and Laboratory Animal Caretakers,31-0000,126580,40340,38150,19.39,yes
+31-9097,Phlebotomists,31-0000,143540,45520,45230,21.88,yes
+31-9099,"Healthcare Support Workers, All Other",31-0000,109740,50810,48430,24.43,yes
+33-1011,First-Line Supervisors of Correctional Officers,33-0000,53380,84380,77970,40.57,yes
+33-1012,First-Line Supervisors of Police and Detectives,33-0000,154610,112190,106040,53.94,yes
+33-1021,First-Line Supervisors of Firefighting and Prevention Workers,33-0000,99140,96930,93530,46.6,yes
+33-1091,First-Line Supervisors of Security Workers,33-0000,81480,59900,55940,28.8,yes
+33-1099,"First-Line Supervisors of Protective Service Workers, All Other",33-0000,20690,74390,76400,35.76,yes
+33-2011,Firefighters,33-0000,345990,63630,59280,30.59,yes
+33-2021,Fire Inspectors and Investigators,33-0000,13800,78670,75920,37.82,yes
+33-2022,Forest Fire Inspectors and Prevention Specialists,33-0000,2780,66640,56870,32.04,yes
+33-3011,Bailiffs,33-0000,17310,61660,56600,29.65,yes
+33-3012,Correctional Officers and Jailers,33-0000,380500,63630,58940,30.59,yes
+33-3021,Detectives and Criminal Investigators,33-0000,114430,99430,93790,47.8,yes
+33-3031,Fish and Game Wardens,33-0000,5770,74950,74060,36.03,yes
+33-3041,Parking Enforcement Workers,33-0000,9050,51190,46730,24.61,yes
+33-3051,Police and Sheriff's Patrol Officers,33-0000,670520,79200,76210,38.08,yes
+33-3052,Transit and Railroad Police,33-0000,4390,91810,90230,44.14,yes
+33-9011,Animal Control Workers,33-0000,12070,48440,45660,23.29,yes
+33-9021,Private Detectives and Investigators,33-0000,35580,60150,51220,28.92,yes
+33-9031,Gambling Surveillance Officers and Gambling Investigators,33-0000,9520,45630,43370,21.94,yes
+33-9032,Security Guards,33-0000,1283470,42470,38020,20.42,yes
+33-9091,Crossing Guards and Flaggers,33-0000,94360,43350,38100,20.84,yes
+33-9092,"Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",33-0000,157550,34470,33580,16.57,yes
+33-9093,Transportation Security Screeners,33-0000,50290,64310,66770,30.92,yes
+33-9094,School Bus Monitors,33-0000,78420,35150,35100,16.9,yes
+33-9099,"Protective Service Workers, All Other",33-0000,81500,48070,42540,23.11,yes
+35-1011,Chefs and Head Cooks,35-0000,200040,66700,62470,32.07,yes
+35-1012,First-Line Supervisors of Food Preparation and Serving Workers,35-0000,1223240,46180,44080,22.2,yes
+35-2011,"Cooks, Fast Food",35-0000,641070,32390,30890,15.57,yes
+35-2012,"Cooks, Institution and Cafeteria",35-0000,441050,38810,37450,18.66,yes
+35-2013,"Cooks, Private Household",35-0000,1100,53680,47940,25.81,yes
+35-2014,"Cooks, Restaurant",35-0000,1409890,38730,37390,18.62,yes
+35-2015,"Cooks, Short Order",35-0000,138650,36120,35880,17.37,yes
+35-2019,"Cooks, All Other",35-0000,19350,39150,37690,18.82,yes
+35-2021,Food Preparation Workers,35-0000,893600,35290,35320,16.96,yes
+35-3011,Bartenders,35-0000,756390,40790,34340,19.61,yes
+35-3023,Fast Food and Counter Workers,35-0000,3854050,32150,31200,15.46,yes
+35-3031,Waiters and Waitresses,35-0000,2270910,40060,35230,19.26,yes
+35-3041,"Food Servers, Nonrestaurant",35-0000,293900,36140,35360,17.37,yes
+35-9011,Dining Room and Cafeteria Attendants and Bartender Helpers,35-0000,542750,34230,33980,16.46,yes
+35-9021,Dishwashers,35-0000,477450,34310,34810,16.49,yes
+35-9031,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",35-0000,432690,32690,31200,15.72,yes
+35-9099,"Food Preparation and Serving Related Workers, All Other",35-0000,84630,36810,35840,17.7,yes
+37-1011,First-Line Supervisors of Housekeeping and Janitorial Workers,37-0000,178760,53320,49100,25.64,yes
+37-1012,"First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",37-0000,130760,60960,58430,29.31,yes
+37-2011,"Janitors and Cleaners, Except Maids and Housekeeping Cleaners",37-0000,2209760,38760,36840,18.64,yes
+37-2012,Maids and Housekeeping Cleaners,37-0000,860670,37080,35510,17.83,yes
+37-2019,"Building Cleaning Workers, All Other",37-0000,17210,46420,44040,22.32,yes
+37-2021,Pest Control Workers,37-0000,102620,46400,45250,22.31,yes
+37-3011,Landscaping and Groundskeeping Workers,37-0000,952640,42290,39150,20.33,yes
+37-3012,"Pesticide Handlers, Sprayers, and Applicators, Vegetation",37-0000,27050,47070,46340,22.63,yes
+37-3013,Tree Trimmers and Pruners,37-0000,55160,55970,50960,26.91,yes
+37-3019,"Grounds Maintenance Workers, All Other",37-0000,13630,48830,46860,23.48,yes
+39-1013,First-Line Supervisors of Gambling Services Workers,39-0000,26010,64830,63820,31.17,yes
+39-1014,"First-Line Supervisors of Entertainment and Recreation Workers, Except Gambling Services",39-0000,103190,53550,48560,25.75,yes
+39-1022,First-Line Supervisors of Personal Service Workers,39-0000,114110,52360,48590,25.17,yes
+39-2011,Animal Trainers,39-0000,18770,47020,39990,22.61,yes
+39-2021,Animal Caretakers,39-0000,266910,37300,35360,17.94,yes
+39-3011,Gambling Dealers,39-0000,83910,42550,34320,20.46,yes
+39-3012,Gambling and Sports Book Writers and Runners,39-0000,8950,36450,34980,17.53,yes
+39-3019,"Gambling Service Workers, All Other",39-0000,14140,41380,36310,19.9,yes
+39-3021,Motion Picture Projectionists,39-0000,1480,51480,38270,24.75,yes
+39-3031,"Ushers, Lobby Attendants, and Ticket Takers",39-0000,121770,33080,32910,15.91,yes
+39-3091,Amusement and Recreation Attendants,39-0000,397830,32640,32150,15.69,yes
+39-3092,Costume Attendants,39-0000,6510,63440,50400,30.5,yes
+39-3093,"Locker Room, Coatroom, and Dressing Room Attendants",39-0000,15560,38460,36300,18.49,yes
+39-3099,"Entertainment Attendants and Related Workers, All Other",39-0000,7060,34980,32640,16.82,yes
+39-4011,Embalmers,39-0000,3890,58390,58780,28.07,yes
+39-4012,Crematory Operators,39-0000,2970,45670,43650,21.96,yes
+39-4021,Funeral Attendants,39-0000,31090,37190,35680,17.88,yes
+39-4031,"Morticians, Undertakers, and Funeral Arrangers",39-0000,25100,58160,55010,27.96,yes
+39-5011,Barbers,39-0000,15000,47070,38210,22.63,yes
+39-5012,"Hairdressers, Hairstylists, and Cosmetologists",39-0000,305710,43960,35790,21.13,yes
+39-5091,"Makeup Artists, Theatrical and Performance",39-0000,2340,102240,97150,49.16,yes
+39-5092,Manicurists and Pedicurists,39-0000,152770,38570,35760,18.54,yes
+39-5093,Shampooers,39-0000,8070,31980,32600,15.37,yes
+39-5094,Skincare Specialists,39-0000,72890,51850,45330,24.93,yes
+39-6011,Baggage Porters and Bellhops,39-0000,28510,38570,37080,18.54,yes
+39-6012,Concierges,39-0000,49240,42510,38950,20.44,yes
+39-7010,Tour and Travel Guides,39-0000,53500,43720,38120,21.02,no
+39-9011,Childcare Workers,39-0000,518910,35030,34980,16.84,yes
+39-9031,Exercise Trainers and Group Fitness Instructors,39-0000,322930,52420,47160,25.2,yes
+39-9032,Recreation Workers,39-0000,331490,38520,36560,18.52,yes
+39-9041,Residential Advisors,39-0000,84760,43990,42240,21.15,yes
+39-9099,"Personal Care and Service Workers, All Other",39-0000,60420,40120,41600,19.29,yes
+41-1011,First-Line Supervisors of Retail Sales Workers,41-0000,1121800,53380,48520,25.66,yes
+41-1012,First-Line Supervisors of Non-Retail Sales Workers,41-0000,214390,99370,87520,47.77,yes
+41-2011,Cashiers,41-0000,3089410,33180,32880,15.95,yes
+41-2012,Gambling Change Persons and Booth Cashiers,41-0000,21530,39100,36220,18.8,yes
+41-2021,Counter and Rental Clerks,41-0000,400810,45700,41300,21.97,yes
+41-2022,Parts Salespersons,41-0000,270070,43830,38630,21.07,yes
+41-2031,Retail Salespersons,41-0000,3897860,37310,35410,17.94,yes
+41-3011,Advertising Sales Agents,41-0000,91700,80670,64820,38.79,yes
+41-3021,Insurance Sales Agents,41-0000,479100,81480,62280,39.18,yes
+41-3031,"Securities, Commodities, and Financial Services Sales Agents",41-0000,489570,109150,78660,52.48,yes
+41-3041,Travel Agents,41-0000,55110,54660,50160,26.28,yes
+41-3091,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",41-0000,1256010,82430,69990,39.63,yes
+41-4011,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",41-0000,284800,119730,104920,57.56,yes
+41-4012,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",41-0000,1238190,82530,72080,39.68,yes
+41-9011,Demonstrators and Product Promoters,41-0000,64520,45580,39320,21.91,yes
+41-9012,Models,41-0000,3780,72800,48470,35,yes
+41-9021,Real Estate Brokers,41-0000,46100,83950,73220,40.36,yes
+41-9022,Real Estate Sales Agents,41-0000,193370,69510,52830,33.42,yes
+41-9031,Sales Engineers,41-0000,51790,130140,124900,62.57,yes
+41-9041,Telemarketers,41-0000,58430,37370,35450,17.97,yes
+41-9091,"Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",41-0000,2760,43850,41380,21.08,yes
+41-9099,"Sales and Related Workers, All Other",41-0000,93180,58510,48280,28.13,yes
+43-1011,First-Line Supervisors of Office and Administrative Support Workers,43-0000,1436680,73490,69500,35.33,yes
+43-2011,"Switchboard Operators, Including Answering Service",43-0000,34280,42300,38630,20.34,yes
+43-2021,Telephone Operators,43-0000,3430,44970,41740,21.62,yes
+43-2099,"Communications Equipment Operators, All Other",43-0000,1200,62130,54680,29.87,yes
+43-3011,Bill and Account Collectors,43-0000,158830,49060,47030,23.59,yes
+43-3021,Billing and Posting Clerks,43-0000,404060,51070,48500,24.55,yes
+43-3031,"Bookkeeping, Accounting, and Auditing Clerks",43-0000,1373680,53560,50670,25.75,yes
+43-3041,Gambling Cage Workers,43-0000,14430,39510,37580,19,yes
+43-3051,Payroll and Timekeeping Clerks,43-0000,153140,59630,58260,28.67,yes
+43-3061,Procurement Clerks,43-0000,55810,52370,50580,25.18,yes
+43-3071,Tellers,43-0000,329480,42350,43030,20.36,yes
+43-3099,"Financial Clerks, All Other",43-0000,36260,56450,53830,27.14,yes
+43-4011,Brokerage Clerks,43-0000,35940,72850,65750,35.03,yes
+43-4021,Correspondence Clerks,43-0000,4290,48090,46800,23.12,yes
+43-4031,"Court, Municipal, and License Clerks",43-0000,179750,52320,48700,25.15,yes
+43-4041,"Credit Authorizers, Checkers, and Clerks",43-0000,12030,51420,50080,24.72,yes
+43-4051,Customer Service Representatives,43-0000,2595750,46590,44770,22.4,yes
+43-4061,"Eligibility Interviewers, Government Programs",43-0000,154800,56090,54210,26.97,yes
+43-4071,File Clerks,43-0000,73440,45590,43600,21.92,yes
+43-4081,"Hotel, Motel, and Resort Desk Clerks",43-0000,261420,35550,35070,17.09,yes
+43-4111,"Interviewers, Except Eligibility and Loan",43-0000,148060,47240,45920,22.71,yes
+43-4121,"Library Assistants, Clerical",43-0000,85520,39370,36910,18.93,yes
+43-4131,Loan Interviewers and Clerks,43-0000,164790,52520,50020,25.25,yes
+43-4141,New Accounts Clerks,43-0000,36860,49370,47670,23.73,yes
+43-4151,Order Clerks,43-0000,75200,48220,46170,23.19,yes
+43-4161,"Human Resources Assistants, Except Payroll and Timekeeping",43-0000,90220,52250,50610,25.12,yes
+43-4171,Receptionists and Information Clerks,43-0000,910180,39460,38010,18.97,yes
+43-4181,Reservation and Transportation Ticket Agents and Travel Clerks,43-0000,118710,49630,44390,23.86,yes
+43-4199,"Information and Record Clerks, All Other",43-0000,134920,51490,49500,24.76,yes
+43-5011,Cargo and Freight Agents,43-0000,97670,57230,52260,27.52,yes
+43-5021,Couriers and Messengers,43-0000,68640,40970,39200,19.7,yes
+43-5031,Public Safety Telecommunicators,43-0000,102500,56740,53040,27.28,yes
+43-5032,"Dispatchers, Except Police, Fire, and Ambulance",43-0000,202810,54740,50340,26.32,yes
+43-5041,"Meter Readers, Utilities",43-0000,19430,55380,48150,26.63,yes
+43-5051,Postal Service Clerks,43-0000,73720,61860,62130,29.74,yes
+43-5052,Postal Service Mail Carriers,43-0000,328820,62540,60550,30.07,yes
+43-5053,"Postal Service Mail Sorters, Processors, and Processing Machine Operators",43-0000,105200,59430,58470,28.57,yes
+43-5061,"Production, Planning, and Expediting Clerks",43-0000,390160,62150,59650,29.88,yes
+43-5071,"Shipping, Receiving, and Inventory Clerks",43-0000,816870,46810,45260,22.5,yes
+43-5111,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",43-0000,53300,47630,46380,22.9,yes
+43-6011,Executive Secretaries and Executive Administrative Assistants,43-0000,459910,79140,76590,38.05,yes
+43-6012,Legal Secretaries and Administrative Assistants,43-0000,156280,60620,55570,29.14,yes
+43-6013,Medical Secretaries and Administrative Assistants,43-0000,961610,46800,45930,22.5,yes
+43-6014,"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",43-0000,1706790,49350,47540,23.73,yes
+43-9021,Data Entry Keyers,43-0000,127080,43310,41340,20.82,yes
+43-9022,Word Processors and Typists,43-0000,35010,51120,49280,24.58,yes
+43-9031,Desktop Publishers,43-0000,3350,61970,55290,29.79,yes
+43-9041,Insurance Claims and Policy Processing Clerks,43-0000,214260,52920,49230,25.44,yes
+43-9051,"Mail Clerks and Mail Machine Operators, Except Postal Service",43-0000,55230,41650,39280,20.03,yes
+43-9061,"Office Clerks, General",43-0000,2464940,46420,45010,22.32,yes
+43-9071,"Office Machine Operators, Except Computer",43-0000,25130,43220,40960,20.78,yes
+43-9081,Proofreaders and Copy Markers,43-0000,4580,54800,51120,26.35,yes
+43-9111,Statistical Assistants,43-0000,4710,55650,50330,26.75,yes
+43-9199,"Office and Administrative Support Workers, All Other",43-0000,192260,48670,45670,23.4,yes
+45-1011,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",45-0000,27960,62730,59320,30.16,yes
+45-2011,Agricultural Inspectors,45-0000,14410,54910,49940,26.4,yes
+45-2021,Animal Breeders,45-0000,1330,57010,51130,27.41,yes
+45-2041,"Graders and Sorters, Agricultural Products",45-0000,25180,36430,35730,17.51,yes
+45-2091,Agricultural Equipment Operators,45-0000,28500,43710,41730,21.02,yes
+45-2092,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",45-0000,265500,37630,35660,18.09,yes
+45-2093,"Farmworkers, Farm, Ranch, and Aquacultural Animals",45-0000,32810,39260,36670,18.88,yes
+45-2099,"Agricultural Workers, All Other",45-0000,3620,45510,39850,21.88,yes
+45-4011,Forest and Conservation Workers,45-0000,6050,43680,43680,21,yes
+45-4021,Fallers,45-0000,3130,57110,52100,27.46,yes
+45-4022,Logging Equipment Operators,45-0000,21060,53190,49740,25.57,yes
+45-4023,Log Graders and Scalers,45-0000,3070,47770,46330,22.97,yes
+45-4029,"Logging Workers, All Other",45-0000,1700,52910,50840,25.44,yes
+47-1011,First-Line Supervisors of Construction Trades and Extraction Workers,47-0000,812210,86450,79920,41.56,yes
+47-2011,Boilermakers,47-0000,10190,80090,76410,38.5,yes
+47-2021,Brickmasons and Blockmasons,47-0000,52550,68280,62120,32.83,yes
+47-2022,Stonemasons,47-0000,7820,60710,57390,29.19,yes
+47-2031,Carpenters,47-0000,670090,65630,60580,31.55,yes
+47-2041,Carpet Installers,47-0000,13780,56990,50340,27.4,yes
+47-2042,"Floor Layers, Except Carpet, Wood, and Hard Tiles",47-0000,23640,61760,56460,29.69,yes
+47-2043,Floor Sanders and Finishers,47-0000,3720,52460,50440,25.22,yes
+47-2044,Tile and Stone Setters,47-0000,35850,59250,55690,28.49,yes
+47-2051,Cement Masons and Concrete Finishers,47-0000,206170,60050,57020,28.87,yes
+47-2053,Terrazzo Workers and Finishers,47-0000,1180,84920,76170,40.83,yes
+47-2061,Construction Laborers,47-0000,1096780,52030,47120,25.02,yes
+47-2071,"Paving, Surfacing, and Tamping Equipment Operators",47-0000,41820,59000,53340,28.37,yes
+47-2072,Pile Driver Operators,47-0000,2310,80710,73300,38.81,yes
+47-2073,Operating Engineers and Other Construction Equipment Operators,47-0000,478090,66290,59850,31.87,yes
+47-2081,Drywall and Ceiling Tile Installers,47-0000,83080,63600,58930,30.58,yes
+47-2082,Tapers,47-0000,12840,72710,68270,34.96,yes
+47-2111,Electricians,47-0000,757220,71490,63190,34.37,yes
+47-2121,Glaziers,47-0000,58480,59720,57080,28.71,yes
+47-2131,"Insulation Workers, Floor, Ceiling, and Wall",47-0000,44440,54740,49120,26.32,yes
+47-2132,"Insulation Workers, Mechanical",47-0000,25660,65530,58340,31.5,yes
+47-2141,"Painters, Construction and Maintenance",47-0000,225190,55420,49400,26.64,yes
+47-2142,Paperhangers,47-0000,1570,53730,52140,25.83,yes
+47-2151,Pipelayers,47-0000,33050,54700,49000,26.3,yes
+47-2152,"Plumbers, Pipefitters, and Steamfitters",47-0000,465840,72170,63800,34.7,yes
+47-2161,Plasterers and Stucco Masons,47-0000,19310,62050,57660,29.83,yes
+47-2171,Reinforcing Iron and Rebar Workers,47-0000,13800,66060,58970,31.76,yes
+47-2181,Roofers,47-0000,135490,58140,55440,27.95,yes
+47-2211,Sheet Metal Workers,47-0000,119770,67850,61800,32.62,yes
+47-2221,Structural Iron and Steel Workers,47-0000,68380,70280,62780,33.79,yes
+47-2231,Solar Photovoltaic Installers,47-0000,31350,57900,53140,27.84,yes
+47-3011,"Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and Marble Setters",47-0000,14170,50920,47550,24.48,yes
+47-3012,Helpers--Carpenters,47-0000,21680,44050,43780,21.18,yes
+47-3013,Helpers--Electricians,47-0000,63630,44080,42670,21.19,yes
+47-3014,"Helpers--Painters, Paperhangers, Plasterers, and Stucco Masons",47-0000,7490,42440,40470,20.4,yes
+47-3015,"Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters",47-0000,44330,43730,42360,21.03,yes
+47-3016,Helpers--Roofers,47-0000,6030,45150,44160,21.71,yes
+47-3019,"Helpers, Construction Trades, All Other",47-0000,24770,45140,42670,21.7,yes
+47-4011,Construction and Building Inspectors,47-0000,146720,77730,74690,37.37,yes
+47-4021,Elevator and Escalator Installers and Repairers,47-0000,23790,109820,109910,52.8,yes
+47-4031,Fence Erectors,47-0000,24480,50530,47980,24.29,yes
+47-4041,Hazardous Materials Removal Workers,47-0000,51710,56430,49450,27.13,yes
+47-4051,Highway Maintenance Workers,47-0000,154960,53080,50260,25.52,yes
+47-4061,Rail-Track Laying and Maintenance Equipment Operators,47-0000,19580,68740,70070,33.05,yes
+47-4071,Septic Tank Servicers and Sewer Pipe Cleaners,47-0000,30650,53500,49880,25.72,yes
+47-4090,Miscellaneous Construction and Related Workers,47-0000,28380,55130,49910,26.51,no
+47-5011,"Derrick Operators, Oil and Gas",47-0000,10590,60210,58620,28.95,yes
+47-5012,"Rotary Drill Operators, Oil and Gas",47-0000,12600,72130,67890,34.68,yes
+47-5013,"Service Unit Operators, Oil and Gas",47-0000,43140,62470,58160,30.04,yes
+47-5022,"Excavating and Loading Machine and Dragline Operators, Surface Mining",47-0000,34480,59930,57430,28.81,yes
+47-5023,"Earth Drillers, Except Oil and Gas",47-0000,19450,62830,60190,30.21,yes
+47-5032,"Explosives Workers, Ordnance Handling Experts, and Blasters",47-0000,5100,66640,61390,32.04,yes
+47-5041,Continuous Mining Machine Operators,47-0000,14000,65050,61810,31.27,yes
+47-5043,"Roof Bolters, Mining",47-0000,2160,78100,78540,37.55,yes
+47-5044,"Loading and Moving Machine Operators, Underground Mining",47-0000,5930,71240,74500,34.25,yes
+47-5049,"Underground Mining Machine Operators, All Other",47-0000,3180,69860,70130,33.59,yes
+47-5051,"Rock Splitters, Quarry",47-0000,3320,51500,48740,24.76,yes
+47-5071,"Roustabouts, Oil and Gas",47-0000,44970,49200,46960,23.65,yes
+47-5081,Helpers--Extraction Workers,47-0000,6700,50620,47730,24.34,yes
+47-5099,"Extraction Workers, All Other",47-0000,5540,57890,57010,27.83,yes
+49-1011,"First-Line Supervisors of Mechanics, Installers, and Repairers",49-0000,617500,85220,79860,40.97,yes
+49-2011,"Computer, Automated Teller, and Office Machine Repairers",49-0000,65600,50880,47810,24.46,yes
+49-2021,"Radio, Cellular, and Tower Equipment Installers and Repairers",49-0000,11140,69870,63520,33.59,yes
+49-2022,"Telecommunications Equipment Installers and Repairers, Except Line Installers",49-0000,140920,68500,63890,32.93,yes
+49-2091,Avionics Technicians,49-0000,18830,83380,82280,40.09,yes
+49-2092,"Electric Motor, Power Tool, and Related Repairers",49-0000,14450,58610,56210,28.18,yes
+49-2093,"Electrical and Electronics Installers and Repairers, Transportation Equipment",49-0000,6940,83300,84890,40.05,yes
+49-2094,"Electrical and Electronics Repairers, Commercial and Industrial Equipment",49-0000,65010,75570,74090,36.33,yes
+49-2095,"Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",49-0000,20720,100760,103020,48.44,yes
+49-2096,"Electronic Equipment Installers and Repairers, Motor Vehicles",49-0000,8550,51560,48420,24.79,yes
+49-2097,Audiovisual Equipment Installers and Repairers,49-0000,19780,57930,52600,27.85,yes
+49-2098,Security and Fire Alarm Systems Installers,49-0000,86340,60960,60070,29.31,yes
+49-3011,Aircraft Mechanics and Service Technicians,49-0000,138090,84740,79870,40.74,yes
+49-3021,Automotive Body and Related Repairers,49-0000,149310,59690,54890,28.7,yes
+49-3022,Automotive Glass Installers and Repairers,49-0000,20310,50430,47630,24.25,yes
+49-3023,Automotive Service Technicians and Mechanics,49-0000,704640,56420,50620,27.13,yes
+49-3031,Bus and Truck Mechanics and Diesel Engine Specialists,49-0000,289960,64320,61770,30.92,yes
+49-3041,Farm Equipment Mechanics and Service Technicians,49-0000,37870,57290,56550,27.54,yes
+49-3042,"Mobile Heavy Equipment Mechanics, Except Engines",49-0000,176600,69240,65510,33.29,yes
+49-3043,Rail Car Repairers,49-0000,21350,70680,67530,33.98,yes
+49-3051,Motorboat Mechanics and Service Technicians,49-0000,23220,58070,57550,27.92,yes
+49-3052,Motorcycle Mechanics,49-0000,13510,52370,48580,25.18,yes
+49-3053,Outdoor Power Equipment and Other Small Engine Mechanics,49-0000,36060,49990,47880,24.04,yes
+49-3091,Bicycle Repairers,49-0000,12170,42730,42780,20.55,yes
+49-3092,Recreational Vehicle Service Technicians,49-0000,17430,56440,52000,27.14,yes
+49-3093,Tire Repairers and Changers,49-0000,108410,40170,37710,19.31,yes
+49-9011,Mechanical Door Repairers,49-0000,27120,57540,55720,27.67,yes
+49-9012,"Control and Valve Installers and Repairers, Except Mechanical Door",49-0000,48240,76210,74340,36.64,yes
+49-9021,"Heating, Air Conditioning, and Refrigeration Mechanics and Installers",49-0000,409670,64780,61010,31.14,yes
+49-9031,Home Appliance Repairers,49-0000,32150,56040,50990,26.94,yes
+49-9041,Industrial Machinery Mechanics,49-0000,439640,68460,64520,32.91,yes
+49-9043,"Maintenance Workers, Machinery",49-0000,60020,64610,60850,31.06,yes
+49-9044,Millwrights,49-0000,40330,69780,65700,33.55,yes
+49-9045,"Refractory Materials Repairers, Except Brickmasons",49-0000,1080,63770,61290,30.66,yes
+49-9051,Electrical Power-Line Installers and Repairers,49-0000,131070,91970,95320,44.22,yes
+49-9052,Telecommunications Line Installers and Repairers,49-0000,97720,73940,74330,35.55,yes
+49-9061,Camera and Photographic Equipment Repairers,49-0000,1650,56040,52720,26.94,yes
+49-9062,Medical Equipment Repairers,49-0000,65990,65930,61660,31.7,yes
+49-9063,Musical Instrument Repairers and Tuners,49-0000,5380,49960,46420,24.02,yes
+49-9064,Watch and Clock Repairers,49-0000,1310,70840,67230,34.06,yes
+49-9069,"Precision Instrument and Equipment Repairers, All Other",49-0000,9400,71180,68990,34.22,yes
+49-9071,"Maintenance and Repair Workers, General",49-0000,1529700,53780,49590,25.86,yes
+49-9081,Wind Turbine Service Technicians,49-0000,9980,68980,64120,33.16,yes
+49-9091,"Coin, Vending, and Amusement Machine Servicers and Repairers",49-0000,26410,49770,47450,23.93,yes
+49-9092,Commercial Divers,49-0000,3450,88320,72990,42.46,yes
+49-9094,Locksmiths and Safe Repairers,49-0000,15040,55470,51320,26.67,yes
+49-9095,Manufactured Building and Mobile Home Installers,49-0000,3020,45410,45990,21.83,yes
+49-9096,Riggers,49-0000,22530,66810,62640,32.12,yes
+49-9097,Signal and Track Switch Repairers,49-0000,8720,90410,92460,43.47,yes
+49-9098,"Helpers--Installation, Maintenance, and Repair Workers",49-0000,95580,41490,39630,19.95,yes
+49-9099,"Installation, Maintenance, and Repair Workers, All Other",49-0000,176300,53850,49230,25.89,yes
+51-1011,First-Line Supervisors of Production and Operating Workers,51-0000,673430,76600,74450,36.83,yes
+51-2011,"Aircraft Structure, Surfaces, Rigging, and Systems Assemblers",51-0000,34020,71420,65380,34.34,yes
+51-2021,"Coil Winders, Tapers, and Finishers",51-0000,12840,50470,48220,24.26,yes
+51-2028,"Electrical, Electronic, and Electromechanical Assemblers, Except Coil Winders, Tapers, and Finishers",51-0000,246970,47660,45850,22.92,no
+51-2031,Engine and Other Machine Assemblers,51-0000,34000,57790,53710,27.78,yes
+51-2041,Structural Metal Fabricators and Fitters,51-0000,52360,54030,51330,25.98,yes
+51-2051,Fiberglass Laminators and Fabricators,51-0000,16170,49550,46880,23.82,yes
+51-2061,Timing Device Assemblers and Adjusters,51-0000,250,56720,62620,27.27,yes
+51-2090,Miscellaneous Assemblers and Fabricators,51-0000,1405030,46660,44650,22.43,no
+51-3011,Bakers,51-0000,236200,38480,37160,18.5,yes
+51-3021,Butchers and Meat Cutters,51-0000,136430,42380,40140,20.37,yes
+51-3022,"Meat, Poultry, and Fish Cutters and Trimmers",51-0000,145700,39280,38300,18.89,yes
+51-3023,Slaughterers and Meat Packers,51-0000,69950,41770,40130,20.08,yes
+51-3091,"Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",51-0000,20370,45930,44810,22.08,yes
+51-3092,Food Batchmakers,51-0000,174520,43750,42290,21.04,yes
+51-3093,Food Cooking Machine Operators and Tenders,51-0000,31250,42570,41590,20.47,yes
+51-3099,"Food Processing Workers, All Other",51-0000,65000,40300,39680,19.38,yes
+51-4021,"Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic",51-0000,60840,49480,47720,23.79,yes
+51-4022,"Forging Machine Setters, Operators, and Tenders, Metal and Plastic",51-0000,8930,51680,49030,24.85,yes
+51-4023,"Rolling Machine Setters, Operators, and Tenders, Metal and Plastic",51-0000,25250,53220,50140,25.59,yes
+51-4031,"Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",51-0000,171200,48430,46330,23.28,yes
+51-4032,"Drilling and Boring Machine Tool Setters, Operators, and Tenders, Metal and Plastic",51-0000,4680,51810,49080,24.91,yes
+51-4033,"Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic",51-0000,67000,48170,46550,23.16,yes
+51-4034,"Lathe and Turning Machine Tool Setters, Operators, and Tenders, Metal and Plastic",51-0000,16710,52490,50620,25.24,yes
+51-4035,"Milling and Planing Machine Setters, Operators, and Tenders, Metal and Plastic",51-0000,12460,56740,52800,27.28,yes
+51-4041,Machinists,51-0000,287050,59320,58750,28.52,yes
+51-4051,Metal-Refining Furnace Operators and Tenders,51-0000,16780,55490,54430,26.68,yes
+51-4052,"Pourers and Casters, Metal",51-0000,4560,54290,51810,26.1,yes
+51-4061,"Model Makers, Metal and Plastic",51-0000,2610,68570,63340,32.97,yes
+51-4062,"Patternmakers, Metal and Plastic",51-0000,1470,60610,58000,29.14,yes
+51-4071,Foundry Mold and Coremakers,51-0000,12790,49860,48110,23.97,yes
+51-4072,"Molding, Coremaking, and Casting Machine Setters, Operators, and Tenders, Metal and Plastic",51-0000,150470,45960,44350,22.1,yes
+51-4081,"Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic",51-0000,124590,50030,47180,24.05,yes
+51-4111,Tool and Die Makers,51-0000,56930,66860,64050,32.14,yes
+51-4121,"Welders, Cutters, Solderers, and Brazers",51-0000,416210,56760,53750,27.29,yes
+51-4122,"Welding, Soldering, and Brazing Machine Setters, Operators, and Tenders",51-0000,31600,50220,47920,24.15,yes
+51-4191,"Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic",51-0000,14000,50450,48750,24.26,yes
+51-4192,"Layout Workers, Metal and Plastic",51-0000,5970,66520,63870,31.98,yes
+51-4193,"Plating Machine Setters, Operators, and Tenders, Metal and Plastic",51-0000,32410,45100,43960,21.69,yes
+51-4194,"Tool Grinders, Filers, and Sharpeners",51-0000,5600,53240,50060,25.59,yes
+51-4199,"Metal Workers and Plastic Workers, All Other",51-0000,15900,48580,45950,23.36,yes
+51-5111,Prepress Technicians and Workers,51-0000,23840,50800,48690,24.43,yes
+51-5112,Printing Press Operators,51-0000,144260,47360,45780,22.77,yes
+51-5113,Print Binding and Finishing Workers,51-0000,33180,44460,42290,21.38,yes
+51-6011,Laundry and Dry-Cleaning Workers,51-0000,198040,34920,34890,16.79,yes
+51-6021,"Pressers, Textile, Garment, and Related Materials",51-0000,26120,34640,35060,16.65,yes
+51-6031,Sewing Machine Operators,51-0000,104880,37600,36670,18.08,yes
+51-6041,Shoe and Leather Workers and Repairers,51-0000,7450,39160,37800,18.83,yes
+51-6042,Shoe Machine Operators and Tenders,51-0000,3280,36280,35650,17.44,yes
+51-6051,"Sewers, Hand",51-0000,2190,37210,36480,17.89,yes
+51-6052,"Tailors, Dressmakers, and Custom Sewers",51-0000,13920,45140,41640,21.7,yes
+51-6061,Textile Bleaching and Dyeing Machine Operators and Tenders,51-0000,5310,40380,38180,19.41,yes
+51-6062,"Textile Cutting Machine Setters, Operators, and Tenders",51-0000,9000,39530,38760,19.01,yes
+51-6063,"Textile Knitting and Weaving Machine Setters, Operators, and Tenders",51-0000,13030,40720,39530,19.58,yes
+51-6064,"Textile Winding, Twisting, and Drawing Out Machine Setters, Operators, and Tenders",51-0000,22020,40120,38670,19.29,yes
+51-6091,"Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers",51-0000,12850,48580,46350,23.36,yes
+51-6092,Fabric and Apparel Patternmakers,51-0000,2950,71420,62750,34.34,yes
+51-6093,Upholsterers,51-0000,20140,47340,46340,22.76,yes
+51-6099,"Textile, Apparel, and Furnishings Workers, All Other",51-0000,13530,40560,37280,19.5,yes
+51-7011,Cabinetmakers and Bench Carpenters,51-0000,77170,48290,46680,23.22,yes
+51-7021,Furniture Finishers,51-0000,14480,45300,44540,21.78,yes
+51-7031,"Model Makers, Wood",51-0000,280,63670,56550,30.61,yes
+51-7032,"Patternmakers, Wood",51-0000,220,54240,49630,26.08,yes
+51-7041,"Sawing Machine Setters, Operators, and Tenders, Wood",51-0000,40850,43580,42770,20.95,yes
+51-7042,"Woodworking Machine Setters, Operators, and Tenders, Except Sawing",51-0000,61420,43570,43380,20.95,yes
+51-7099,"Woodworkers, All Other",51-0000,5490,46070,44530,22.15,yes
+51-8011,Nuclear Power Reactor Operators,51-0000,5150,121380,122890,58.36,yes
+51-8012,Power Distributors and Dispatchers,51-0000,8520,111320,106730,53.52,yes
+51-8013,Power Plant Operators,51-0000,29320,99790,102040,47.97,yes
+51-8021,Stationary Engineers and Boiler Operators,51-0000,28250,83960,78620,40.37,yes
+51-8031,Water and Wastewater Treatment Plant and System Operators,51-0000,128490,62540,60020,30.07,yes
+51-8091,Chemical Plant and System Operators,51-0000,16610,79970,78120,38.45,yes
+51-8092,Gas Plant Operators,51-0000,18030,88710,87820,42.65,yes
+51-8093,"Petroleum Pump System Operators, Refinery Operators, and Gaugers",51-0000,33160,90630,96710,43.57,yes
+51-8099,"Plant and System Operators, All Other",51-0000,14080,65700,62470,31.59,yes
+51-9011,Chemical Equipment Operators and Tenders,51-0000,139630,60710,58040,29.19,yes
+51-9012,"Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",51-0000,60100,56030,51610,26.94,yes
+51-9021,"Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",51-0000,26000,51380,48540,24.7,yes
+51-9022,"Grinding and Polishing Workers, Hand",51-0000,10510,45020,42660,21.64,yes
+51-9023,"Mixing and Blending Machine Setters, Operators, and Tenders",51-0000,94920,52090,48990,25.04,yes
+51-9031,"Cutters and Trimmers, Hand",51-0000,6060,41050,38020,19.74,yes
+51-9032,"Cutting and Slicing Machine Setters, Operators, and Tenders",51-0000,44980,47460,46570,22.82,yes
+51-9041,"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",51-0000,58770,47260,45760,22.72,yes
+51-9051,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",51-0000,14280,50940,48040,24.49,yes
+51-9061,"Inspectors, Testers, Sorters, Samplers, and Weighers",51-0000,597370,53450,48570,25.7,yes
+51-9071,Jewelers and Precious Stone and Metal Workers,51-0000,22440,57960,52540,27.87,yes
+51-9081,Dental Laboratory Technicians,51-0000,34410,54290,49610,26.1,yes
+51-9082,Medical Appliance Technicians,51-0000,11280,52730,48030,25.35,yes
+51-9083,Ophthalmic Laboratory Technicians,51-0000,18660,43190,39460,20.76,yes
+51-9111,Packaging and Filling Machine Operators and Tenders,51-0000,379060,44590,43220,21.44,yes
+51-9123,"Painting, Coating, and Decorating Workers",51-0000,7940,45210,41600,21.73,yes
+51-9124,"Coating, Painting, and Spraying Machine Setters, Operators, and Tenders",51-0000,158740,52620,48250,25.3,yes
+51-9141,Semiconductor Processing Technicians,51-0000,31460,60180,51430,28.93,yes
+51-9151,Photographic Process Workers and Processing Machine Operators,51-0000,4800,46050,40610,22.14,yes
+51-9161,Computer Numerically Controlled Tool Operators,51-0000,169450,54320,50690,26.11,yes
+51-9162,Computer Numerically Controlled Tool Programmers,51-0000,28500,72210,68120,34.72,yes
+51-9191,Adhesive Bonding Machine Operators and Tenders,51-0000,11500,46850,46460,22.53,yes
+51-9192,"Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders",51-0000,14760,44600,43530,21.44,yes
+51-9193,Cooling and Freezing Equipment Operators and Tenders,51-0000,6900,44940,41330,21.61,yes
+51-9194,Etchers and Engravers,51-0000,7750,46320,43310,22.27,yes
+51-9195,"Molders, Shapers, and Casters, Except Metal and Plastic",51-0000,33190,47500,46170,22.84,yes
+51-9196,"Paper Goods Machine Setters, Operators, and Tenders",51-0000,96130,52840,50270,25.4,yes
+51-9197,Tire Builders,51-0000,20770,57160,57390,27.48,yes
+51-9198,Helpers--Production Workers,51-0000,165700,41120,39070,19.77,yes
+51-9199,"Production Workers, All Other",51-0000,251700,44380,40110,21.34,yes
+53-1041,Aircraft Cargo Handling Supervisors,53-0000,9760,65010,58170,31.26,yes
+53-1047,"First-Line Supervisors of Transportation and Material Moving Workers, Except Aircraft Cargo Handling Supervisors",53-0000,623640,66860,62890,32.14,no
+53-2011,"Airline Pilots, Copilots, and Flight Engineers",53-0000,103560,288650,232140,,yes
+53-2012,Commercial Pilots,53-0000,47630,146080,123220,,yes
+53-2021,Air Traffic Controllers,53-0000,22510,146490,148080,70.43,yes
+53-2022,Airfield Operations Specialists,53-0000,15190,63610,56850,30.58,yes
+53-2031,Flight Attendants,53-0000,131650,77440,63580,,yes
+53-3011,"Ambulance Drivers and Attendants, Except Emergency Medical Technicians",53-0000,12630,36210,35450,17.41,yes
+53-3031,Driver/Sales Workers,53-0000,409180,40730,38770,19.58,yes
+53-3032,Heavy and Tractor-Trailer Truck Drivers,53-0000,2062040,59710,58640,28.71,yes
+53-3033,Light Truck Drivers,53-0000,983300,48770,44860,23.45,yes
+53-3051,"Bus Drivers, School",53-0000,402930,48430,47920,23.28,yes
+53-3052,"Bus Drivers, Transit and Intercity",53-0000,159240,60280,59050,28.98,yes
+53-3053,Shuttle Drivers and Chauffeurs,53-0000,248530,39880,37290,19.17,yes
+53-3054,Taxi Drivers,53-0000,41050,49930,42100,24.01,yes
+53-3099,"Motor Vehicle Operators, All Other",53-0000,46880,42430,37180,20.4,yes
+53-4011,Locomotive Engineers,53-0000,33470,85900,81410,41.3,yes
+53-4013,"Rail Yard Engineers, Dinkey Operators, and Hostlers",53-0000,3920,68450,60600,32.91,yes
+53-4022,"Railroad Brake, Signal, and Switch Operators and Locomotive Firers",53-0000,12400,69030,68840,33.19,yes
+53-4031,Railroad Conductors and Yardmasters,53-0000,46440,79100,78000,38.03,yes
+53-4041,Subway and Streetcar Operators,53-0000,10200,77170,86380,37.1,yes
+53-4099,"Rail Transportation Workers, All Other",53-0000,1120,60140,56360,28.91,yes
+53-5011,Sailors and Marine Oilers,53-0000,31670,56830,51520,27.32,yes
+53-5021,"Captains, Mates, and Pilots of Water Vessels",53-0000,36850,103720,92460,49.87,yes
+53-5022,Motorboat Operators,53-0000,2480,56270,47520,27.05,yes
+53-5031,Ship Engineers,53-0000,8400,111790,109530,53.75,yes
+53-6011,Bridge and Lock Tenders,53-0000,3040,55370,57700,26.62,yes
+53-6021,Parking Attendants,53-0000,137880,34990,35150,16.82,yes
+53-6031,Automotive and Watercraft Service Attendants,53-0000,102010,36780,35670,17.68,yes
+53-6032,Aircraft Service Attendants,53-0000,31300,43330,40450,20.83,yes
+53-6041,Traffic Technicians,53-0000,7860,62050,59090,29.83,yes
+53-6051,Transportation Inspectors,53-0000,24500,88540,92100,42.57,yes
+53-6061,Passenger Attendants,53-0000,27110,37820,37720,18.18,yes
+53-6099,"Transportation Workers, All Other",53-0000,13550,50890,45650,24.47,yes
+53-7011,Conveyor Operators and Tenders,53-0000,22930,45080,42420,21.68,yes
+53-7021,Crane and Tower Operators,53-0000,42890,72130,68080,34.68,yes
+53-7031,Dredge Operators,53-0000,1040,56120,49640,26.98,yes
+53-7041,Hoist and Winch Operators,53-0000,2600,67710,56450,32.55,yes
+53-7051,Industrial Truck and Tractor Operators,53-0000,774420,48370,46420,23.25,yes
+53-7061,Cleaners of Vehicles and Equipment,53-0000,380430,36980,35830,17.78,yes
+53-7062,"Laborers and Freight, Stock, and Material Movers, Hand",53-0000,2950280,42260,40240,20.32,yes
+53-7063,Machine Feeders and Offbearers,53-0000,42330,43660,41220,20.99,yes
+53-7064,"Packers and Packagers, Hand",53-0000,559820,37540,36280,18.05,yes
+53-7065,Stockers and Order Fillers,53-0000,2833810,39540,37330,19.01,yes
+53-7071,Gas Compressor and Gas Pumping Station Operators,53-0000,3510,74610,77320,35.87,yes
+53-7072,"Pump Operators, Except Wellhead Pumpers",53-0000,9780,63960,61770,30.75,yes
+53-7073,Wellhead Pumpers,53-0000,17990,70370,69960,33.83,yes
+53-7081,Refuse and Recyclable Material Collectors,53-0000,147240,52820,49690,25.39,yes
+53-7121,"Tank Car, Truck, and Ship Loaders",53-0000,10700,59970,58870,28.83,yes
+53-7199,"Material Moving Workers, All Other",53-0000,23480,45640,41800,21.94,yes

@@ -1,0 +1,23 @@
+code,name,official_name,people_at_work,avg_week_hours,weekly_hours,pct_hours_at_home,jobs,mean_pay
+11-0000,Management,Management,20239000,41.9,848014100,24.2,11132700,145260
+13-0000,Business and finance,Business and Financial Operations,9876000,39.8,393064800,39.8,10537240,95230
+15-0000,Computer and math,Computer and Mathematical,6540000,39.9,260946000,49.3,5260110,120080
+17-0000,Engineering,Architecture and Engineering,3595000,40.8,146676000,22.2,2617130,106830
+19-0000,Science,"Life, Physical, and Social Science",1795000,39.1,70184500,18.8,1473260,94600
+21-0000,Social services,Community and Social Service,2747000,37.9,104111300,18.3,2668680,63410
+23-0000,Legal,Legal,1822000,40.8,74337600,31.8,1305620,139510
+25-0000,Education,Educational Instruction and Library,8686000,36.2,314433200,7.6,9100570,67540
+27-0000,Arts and media,"Arts, Design, Entertainment, Sports, and Media",3344000,35.4,118377600,34.1,2046290,79790
+29-0000,Healthcare,Healthcare Practitioners and Technical,9974000,38.6,384996400,7.6,9823860,108700
+31-0000,Health support,Healthcare Support,5620000,35.7,200634000,9.3,7901670,40800
+33-0000,Protective service,Protective Service,3221000,41.8,134637800,3.9,3776610,60720
+35-0000,Food service,Food Preparation and Serving Related,8005000,31.3,250556500,0.9,13680750,37150
+37-0000,Cleaning and grounds,Building and Grounds Cleaning and Maintenance,5513000,35.4,195160200,1.6,4548260,40880
+39-0000,Personal care,Personal Care and Service,3887000,32.3,125550100,9.2,3255790,41070
+41-0000,Sales,Sales and Related,13710000,37.0,507270000,17.5,13424300,54960
+43-0000,Office support,Office and Administrative Support,15920000,36.9,587448000,18.9,17753430,51560
+45-0000,Farming,"Farming, Fishing, and Forestry",969000,39.3,38081700,4.3,435200,41510
+47-0000,Construction,Construction and Extraction,8203000,39.9,327299700,1.5,6425160,65360
+49-0000,Repair,"Installation, Maintenance, and Repair",4928000,41.3,203526400,2.5,6086190,63320
+51-0000,Production,Production,7678000,40.3,309423400,3.0,8565760,51600
+53-0000,Transport and moving,Transportation and Material Moving,11464000,38.7,443656800,1.0,13677150,49850

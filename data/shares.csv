@@ -1,0 +1,95 @@
+study,activity,value,unit,qualifier,calculated
+doctors-observed-2016,Records and desk work,49.2,percent,,no
+doctors-observed-2016,Face to face with patients,27,percent,,no
+doctors-prompts-2020,Patient care,66.5,percent,,no
+doctors-prompts-2020,Records only,20.7,percent,,no
+doctors-prompts-2020,Administration,7.7,percent,,no
+doctors-prompts-2020,Other,5,percent,,no
+doctors-records-2024,Writing notes,2.3,hours,,no
+doctors-records-2024,Chart review,1.1,hours,,no
+doctors-records-2024,Orders,0.8,hours,,no
+doctors-records-2024,Inbox,0.8,hours,,no
+doctors-records-2024,Other,0.8,hours,,no
+er-nurses-2021,Patient record,27,percent,,no
+er-nurses-2021,Direct care,25,percent,,no
+er-nurses-2021,Personal time,17,percent,,no
+er-nurses-2021,Indirect care,15,percent,,no
+er-nurses-2021,Communication,6,percent,,no
+ward-nurses-2008,Nurse station,38.6,percent,,no
+ward-nurses-2008,Patient rooms,30.8,percent,,yes
+managers-1988,Planning and control,33,percent,about a third,no
+managers-1988,Communication,31,percent,not quite a third,no
+managers-1988,Managing staff,20,percent,about a fifth,no
+managers-1988,Networking,20,percent,about a fifth,no
+ceos-2018,In meetings,72,percent,,no
+ceos-2018,Alone,28,percent,,no
+call-centers-2004,On the phone and computer at once,75,percent,,no
+call-centers-2004,Everything else,25,percent,,yes
+office-clerks-1958,Working,65,percent,about,no
+office-clerks-1958,Work delays,20,percent,about,no
+office-clerks-1958,Personal time and breaks,15,percent,about,no
+nursing-assistants-2025,Indirect care,34,percent,,no
+nursing-assistants-2025,Daily living help,21,percent,,no
+nursing-assistants-2025,Communication,16,percent,,no
+nursing-assistants-2025,Direct care,13,percent,,no
+nursing-assistants-2025,Idle or breaks,9,percent,,no
+nursing-assistants-2025,Other tasks,7,percent,,no
+waiters-1991,"With guests, mid-scale restaurants",35,percent,,no
+waiters-1991,"Off the floor, mid-scale restaurants",33,percent,about,no
+waiters-1991,"With guests, family restaurants",29,percent,just under,no
+waiters-1991,"Off the floor, family restaurants",40,percent,over,no
+school-kitchens-1966,Preparing and cooking,26,percent,,no
+school-kitchens-1966,Serving,23,percent,about,no
+school-kitchens-1966,"Side tasks, mostly planning",17,percent,,no
+school-kitchens-1966,Getting ready,7,percent,,no
+construction-2025,Delays,39.7,percent,,no
+construction-2025,Hands-on work,34.9,percent,,no
+construction-2025,Support work,25.3,percent,,no
+hotel-housekeepers-2013,Making beds,24,percent,,no
+hotel-housekeepers-2013,Walking,12,percent,,no
+hotel-housekeepers-2013,Dusting,11,percent,,no
+hotel-housekeepers-2013,Other,11,percent,,no
+hotel-housekeepers-2013,Out of view,10,percent,,no
+hotel-housekeepers-2013,Vacuuming,8,percent,,no
+hotel-housekeepers-2013,Carrying linen,6,percent,,no
+hotel-housekeepers-2013,Bathtub,4,percent,,no
+hotel-housekeepers-2013,Counters,2,percent,,no
+hotel-housekeepers-2013,Mopping,2,percent,,no
+hotel-housekeepers-2013,Shower walls,2,percent,,no
+hotel-housekeepers-2013,Stripping beds,2,percent,,no
+hotel-housekeepers-2013,Toilet,2,percent,,no
+hotel-housekeepers-2013,Mirrors,1,percent,,no
+hotel-housekeepers-2013,Sink,1,percent,,no
+hotel-housekeepers-2013,Air freshener,1,percent,,no
+hotel-housekeepers-2013,Standing,1,percent,,no
+child-protection-2008,Documentation,29,percent,,no
+child-protection-2008,Work not tied to a case,25,percent,,no
+child-protection-2008,"Contact with children, parents",18,percent,,no
+child-protection-2008,Contact with others,16,percent,,no
+child-protection-2008,Meetings and court,9,percent,,no
+child-protection-2008,Travel,3,percent,,no
+researchers-2014,Research,49.8,percent,,no
+researchers-2014,Other service,20.4,percent,,no
+researchers-2014,Teaching,20.1,percent,,no
+researchers-2014,Research service,9.7,percent,,no
+teachers-2022,Teaching,46,percent,,no
+teachers-2022,Everything else,54,percent,,yes
+police-2005,Not answering dispatched calls,75,percent,over,no
+police-2005,Answering dispatched calls,25,percent,under,yes
+developers-2025,Meetings and messages,12,percent,,no
+developers-2025,Coding,11,percent,,no
+developers-2025,Debugging,9,percent,,no
+developers-2025,Design,6,percent,,no
+developers-2025,Code review,5,percent,,no
+sales-2026,Selling,40,percent,,no
+sales-2026,Everything else,60,percent,,yes
+truck-drivers-2011,Driving,65.7,percent,,no
+truck-drivers-2011,"Light work, such as paperwork",18.7,percent,,no
+truck-drivers-2011,Resting,11.5,percent,,no
+truck-drivers-2011,"Heavy work, such as loading",4.1,percent,,no
+maintenance-2012,Hands-on work,29,percent,,no
+maintenance-2012,Getting parts,23,percent,,no
+maintenance-2012,Waiting,17,percent,,no
+maintenance-2012,Travel,17,percent,,no
+maintenance-2012,Finding information,7,percent,,no
+maintenance-2012,Administration,7,percent,,no

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method — Time real estate</title>
+<meta name="description" content="Sources, grading rules, known weaknesses, raw CSV downloads, and credits behind Time real estate.">
+<meta property="og:title" content="Method — Time real estate">
+<meta property="og:description" content="Where every number comes from, how studies are graded, and what is still weak.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sptr11.github.io/time-real-estate/method.html">
+<meta property="og:image" content="https://sptr11.github.io/time-real-estate/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <div class="w">
+    <a class="brand" href="./index.html">Time real estate</a>
+    <div class="nav-links">
+      <a href="./index.html">Map</a>
+      <a href="./explore.html">Explore</a>
+      <a href="./method.html" aria-current="page">Method</a>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Cycle color theme">Theme: Auto</button>
+    </div>
+  </div>
+</nav>
+
+<header class="w page-head">
+  <h1>Method &amp; limits</h1>
+  <p class="sublead">Where every number comes from, how the evidence is graded, and what is still weak. This project only describes the data.</p>
+</header>
+
+<main class="w prose">
+  <section id="sources">
+    <h2>Sources and definitions</h2>
+    <ul>
+      <li><strong>Weekly hours &amp; work-from-home share:</strong> US Bureau of Labor Statistics (BLS) Current Population Survey, 2025 annual averages, <a href="https://www.bls.gov/cps/cpsaat62.htm">Table 62</a>. Each group's weekly hours are <em>people at work × average weekly hours</em>. October 2025 was not collected. The survey assigns all of a person's hours to their main job.</li>
+      <li><strong>Why individual jobs have no hours:</strong> BLS Table 62 publishes hours only for the 22 major occupation groups, never for the 830 detailed jobs. Because of that, zooming into a plot on the Map and filtering the Explorer size jobs by employer job count, not hours.</li>
+      <li><strong>Jobs and pay:</strong> BLS Occupational Employment and Wage Statistics (OEWS), <a href="https://www.bls.gov/news.release/archives/ocwage_05152026.htm">May 2025</a> (830 detailed jobs, 155,495,730 employer jobs). It leaves out the self-employed, so it does not match the 157,736,000 people at work in the household survey.</li>
+      <li><strong>Suppressed pay cells:</strong> BLS leaves annual pay blank for occupations without year-round full-time schedules (such as Actors, Dancers, Musicians, and Disc Jockeys), reporting hourly pay only; and leaves hourly pay blank for salaried academic/teacher and flight-crew roles. Blank values are stored as <code>null</code> (never <code>$0</code>) and excluded from the annual pay scatter chart with a caption count.</li>
+      <li><strong>Tasks:</strong> <a href="https://www.onetcenter.org/database.html">O*NET 31.0 Database</a> (18,465 task statements). Eight-digit O*NET-SOC codes are matched to six-digit BLS SOC codes, falling back to broad BLS rollups where BLS merges codes. Tasks carry no time shares.</li>
+    </ul>
+  </section>
+
+  <section id="grading">
+    <h2>How “What's known” is graded</h2>
+    <p>Each time study and occupation group receives one of three evidence labels using the rules in <code>scripts/build.py</code>:</p>
+    <ul>
+      <li><span class="badge measured">Recent, measured</span> At least one study used a direct or logged measurement method (<code>observed</code>, <code>system logs</code>, <code>random prompts</code>, or <code>diary</code>), ended data collection in <strong>2015 or later</strong>, and was checked in something other than press coverage.</li>
+      <li><span class="badge thin">Thin evidence</span> At least one study exists, but it is older than 2015, lacks collection dates, relies on self-reported survey estimates or unstated methods, or was checked only through press coverage.</li>
+      <li><span class="badge none">None found</span> Three rounds of searching found no usable, checkable time study. This does not prove no study exists anywhere.</li>
+    </ul>
+    <p><strong>Group-level vs. job-level evidence:</strong> Four studies (construction crews, university researchers, sales professionals, and maintenance technicians) cover broad populations without a single BLS job code. They count toward their group plot on the Map, and appear as a secondary <em>group-wide study</em> note inside Job panels, without inflating individual job evidence counts.</p>
+
+    <div class="stat-row" id="method-stats">
+      <div class="stat-box"><b>—</b><span>groups measured since 2015</span></div>
+      <div class="stat-box"><b>—</b><span>jobs measured since 2015</span></div>
+      <div class="stat-box"><b>—</b><span>thin-evidence jobs</span></div>
+      <div class="stat-box"><b>—</b><span>time studies</span></div>
+    </div>
+
+    <h3 style="margin-top:14px;margin-bottom:6px">How each study was checked</h3>
+    <div class="table-wrap" style="max-height:none">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Verification level</th>
+            <th class="r-align">Studies</th>
+            <th>What it means</th>
+          </tr>
+        </thead>
+        <tbody id="checked-tbody">
+          <tr><td colspan="3" style="color:var(--mute)">Loading counts…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="weak">
+    <h2>What is still weak</h2>
+    <p>All 22 studies have been reopened and tagged with what we read and where they fall short. The four weakest entries in the dataset:</p>
+    <div class="weak-grid">
+      <article class="weak-card">
+        <h3>Maintenance technicians (2012)</h3>
+        <p>A trade article quoting a consultant, with no stated method, sample size, or collection year.</p>
+        <a class="btn sm ghost" href="./explore.html?tab=studies&study=maintenance-2012">Inspect in Explore →</a>
+      </article>
+      <article class="weak-card">
+        <h3>Hotel housekeepers (2013)</h3>
+        <p>Video of eight housekeepers at one hotel, room-cleaning only. Produced in response to a safety citation against another hotel, so it is not neutral.</p>
+        <a class="btn sm ghost" href="./explore.html?tab=studies&study=hotel-housekeepers-2013">Inspect in Explore →</a>
+      </article>
+      <article class="weak-card">
+        <h3>Office clerks (1958)</h3>
+        <p>A student thesis observing 30 women at one employer decades before office computers.</p>
+        <a class="btn sm ghost" href="./explore.html?tab=studies&study=office-clerks-1958">Inspect in Explore →</a>
+      </article>
+      <article class="weak-card">
+        <h3>Chief executives (2018)</h3>
+        <p>Assistant-kept diaries for 27 heads of very large companies, checked only through news coverage. Not typical of managers.</p>
+        <a class="btn sm ghost" href="./explore.html?tab=studies&study=ceos-2018">Inspect in Explore →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="estimates">
+    <h2>Guessed days (<code>estimates.csv</code>)</h2>
+    <p>For 15 groups we did not find a study that shows a full day for the job on the Map. Some of these groups have studies, but they cover part of the day, give only rough shares, or look at a different job. For these groups the Map can show a day that we estimated. It is marked <strong>Part estimate</strong> if some of it comes from a study, and <strong>Guess</strong> if none of it does.</p>
+    <p>Guesses are kept apart from the evidence:</p>
+    <ul>
+      <li>Drawn with diagonal hatching and a dashed border, labeled <strong>Not evidence</strong>, with the key assumption printed directly beneath.</li>
+      <li>Stored in their own file (<code>estimates.csv</code>), never merged into <code>studies.csv</code> or <code>shares.csv</code>.</li>
+      <li>Never counted toward evidence totals, hidden while viewing the <em>What's known</em> layer, and excluded from the <em>Compare</em> tab.</li>
+      <li>Turned off by unticking <strong>Show guesses</strong>, which shows the official O*NET tasks instead.</li>
+    </ul>
+  </section>
+
+  <section id="data">
+    <h2>Download the data and see the checks</h2>
+    <p>Plain CSV files are the source of truth. Every build runs <code>scripts/check.py</code> and stops if any check fails.</p>
+    <div class="table-wrap" style="max-height:none">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>One row is</th>
+            <th class="r-align">Rows</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody id="csv-tbody">
+          <tr><td><code>groups.csv</code></td><td>One occupation group with BLS hours</td><td class="r-align num">22</td><td><a href="./data/csv/groups.csv" download>CSV ↓</a></td></tr>
+          <tr><td><code>jobs.csv</code></td><td>One detailed BLS job with counts and pay</td><td class="r-align num">830</td><td><a href="./data/csv/jobs.csv" download>CSV ↓</a></td></tr>
+          <tr><td><code>tasks.csv</code></td><td>One O*NET 31.0 task matched to a job</td><td class="r-align num">18,465</td><td><a href="./data/csv/tasks.csv" download>CSV ↓</a></td></tr>
+          <tr><td><code>studies.csv</code></td><td>One time study with method, sample, and limits</td><td class="r-align num">22</td><td><a href="./data/csv/studies.csv" download>CSV ↓</a></td></tr>
+          <tr><td><code>shares.csv</code></td><td>One activity inside one study</td><td class="r-align num">94</td><td><a href="./data/csv/shares.csv" download>CSV ↓</a></td></tr>
+          <tr><td><code>estimates.csv</code></td><td>One activity in a guessed day (not evidence)</td><td class="r-align num">70 (15 days)</td><td><a href="./data/csv/estimates.csv" download>CSV ↓</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">Every build checks that:</p>
+    <ul>
+      <li>The 22 groups add up to BLS published totals (155,495,730 jobs; ~157,736,000 people at work within rounding).</li>
+      <li>Every study has a unique ID, title, group, <code>share_of</code>, method, sample, country, source, verification level, <code>known_limits</code>, and publication year.</li>
+      <li>Whole-day percentage studies without qualifiers sum to 98.5–101.5% unless explicitly noted in <code>known_limits</code>.</li>
+      <li>Every job code referenced by a study exists in <code>jobs.csv</code> and belongs to that study's group.</li>
+      <li>Every estimate row is tagged <code>guess</code> or <code>part estimate</code>, carries a non-empty assumption, and each estimated day sums to 100%.</li>
+    </ul>
+  </section>
+
+  <section id="credits">
+    <h2>Credits and licenses</h2>
+    <ul>
+      <li><strong>Author:</strong> <a href="https://github.com/sptr11">Sumit Suman</a>.</li>
+      <li><strong>Code:</strong> MIT license.</li>
+      <li><strong>Our study and estimate files:</strong> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+      <li><strong>US Bureau of Labor Statistics:</strong> Public domain (OEWS May 2025, CPS Table 62 2025 averages).</li>
+      <li><strong>O*NET attribution:</strong> Includes information from the <a href="https://www.onetcenter.org/database.html">O*NET 31.0 Database</a> by the US Department of Labor, Employment and Training Administration (USDOL/ETA), used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Job codes were matched to six-digit BLS SOC codes.</li>
+    </ul>
+  </section>
+</main>
+
+<script type="module" src="./js/method.js"></script>
+</body>
+</html>

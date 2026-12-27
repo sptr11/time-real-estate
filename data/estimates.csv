@@ -1,0 +1,71 @@
+group,job,activity,percent,basis,assumption
+11-0000,general manager,Planning and paperwork,30,part estimate,"Rounds the rough shares from a 1988 study of 248 managers so they add up to 100. That study counted activities seen at hourly checks, and desk work has changed a lot since."
+11-0000,general manager,Communication,30,part estimate,"Rounds the rough shares from a 1988 study of 248 managers so they add up to 100. That study counted activities seen at hourly checks, and desk work has changed a lot since."
+11-0000,general manager,Managing staff,20,part estimate,"Rounds the rough shares from a 1988 study of 248 managers so they add up to 100. That study counted activities seen at hourly checks, and desk work has changed a lot since."
+11-0000,general manager,Networking,20,part estimate,"Rounds the rough shares from a 1988 study of 248 managers so they add up to 100. That study counted activities seen at hourly checks, and desk work has changed a lot since."
+15-0000,software developer,"Everything else: testing, documents, learning, admin",60,part estimate,Rounds a survey of Microsoft developers that gave five activities. The large remainder is everything it did not break out here. Assumes other companies are similar.
+15-0000,software developer,"Writing, fixing and reviewing code",25,part estimate,Rounds a survey of Microsoft developers that gave five activities. The large remainder is everything it did not break out here. Assumes other companies are similar.
+15-0000,software developer,Meetings and messages,10,part estimate,Rounds a survey of Microsoft developers that gave five activities. The large remainder is everything it did not break out here. Assumes other companies are similar.
+15-0000,software developer,Design,5,part estimate,Rounds a survey of Microsoft developers that gave five activities. The large remainder is everything it did not break out here. Assumes other companies are similar.
+25-0000,elementary school teacher,Teaching,45,part estimate,Only the teaching share comes from a survey of teachers. How the rest divides is assumed.
+25-0000,elementary school teacher,Planning and preparing,20,part estimate,Only the teaching share comes from a survey of teachers. How the rest divides is assumed.
+25-0000,elementary school teacher,Grading and feedback,15,part estimate,Only the teaching share comes from a survey of teachers. How the rest divides is assumed.
+25-0000,elementary school teacher,"Meetings, parents and admin",10,part estimate,Only the teaching share comes from a survey of teachers. How the rest divides is assumed.
+25-0000,elementary school teacher,Breaks and duties,10,part estimate,Only the teaching share comes from a survey of teachers. How the rest divides is assumed.
+33-0000,police patrol officer,Patrolling,35,part estimate,A 1999 Baltimore study says calls took under a quarter of the shift. Everything else is assumed.
+33-0000,police patrol officer,Answering calls,20,part estimate,A 1999 Baltimore study says calls took under a quarter of the shift. Everything else is assumed.
+33-0000,police patrol officer,Writing reports,20,part estimate,A 1999 Baltimore study says calls took under a quarter of the shift. Everything else is assumed.
+33-0000,police patrol officer,Stops and checks,15,part estimate,A 1999 Baltimore study says calls took under a quarter of the shift. Everything else is assumed.
+33-0000,police patrol officer,Breaks and other,10,part estimate,A 1999 Baltimore study says calls took under a quarter of the shift. Everything else is assumed.
+35-0000,waiter,With guests,30,part estimate,Starts from a 1991 study of busy meals. Assumes quieter hours mean less time with guests and more setting up.
+35-0000,waiter,In the kitchen or off the floor,30,part estimate,Starts from a 1991 study of busy meals. Assumes quieter hours mean less time with guests and more setting up.
+35-0000,waiter,"Clearing, carrying and setting up",30,part estimate,Starts from a 1991 study of busy meals. Assumes quieter hours mean less time with guests and more setting up.
+35-0000,waiter,Waiting and breaks,10,part estimate,Starts from a 1991 study of busy meals. Assumes quieter hours mean less time with guests and more setting up.
+43-0000,customer service representative,"On calls, using the computer",75,part estimate,"The first share is what call center managers reported in 2004. The rest is assumed. Assumes a call center, not a front desk."
+43-0000,customer service representative,Follow-up work,10,part estimate,"The first share is what call center managers reported in 2004. The rest is assumed. Assumes a call center, not a front desk."
+43-0000,customer service representative,Breaks,10,part estimate,"The first share is what call center managers reported in 2004. The rest is assumed. Assumes a call center, not a front desk."
+43-0000,customer service representative,Meetings and training,5,part estimate,"The first share is what call center managers reported in 2004. The rest is assumed. Assumes a call center, not a front desk."
+13-0000,accountant,Checking and reconciling records,35,guess,Assumes a staff accountant in an ordinary month. Tax season would look very different.
+13-0000,accountant,Preparing reports and returns,25,guess,Assumes a staff accountant in an ordinary month. Tax season would look very different.
+13-0000,accountant,Email and meetings,20,guess,Assumes a staff accountant in an ordinary month. Tax season would look very different.
+13-0000,accountant,Admin and other,10,guess,Assumes a staff accountant in an ordinary month. Tax season would look very different.
+13-0000,accountant,Breaks,10,guess,Assumes a staff accountant in an ordinary month. Tax season would look very different.
+17-0000,civil engineer,Design and calculations,30,guess,Assumes an office-based engineer who visits sites now and then. A site engineer would be the reverse.
+17-0000,civil engineer,Documents and reviews,25,guess,Assumes an office-based engineer who visits sites now and then. A site engineer would be the reverse.
+17-0000,civil engineer,Email and meetings,25,guess,Assumes an office-based engineer who visits sites now and then. A site engineer would be the reverse.
+17-0000,civil engineer,Site visits,10,guess,Assumes an office-based engineer who visits sites now and then. A site engineer would be the reverse.
+17-0000,civil engineer,Admin and other,10,guess,Assumes an office-based engineer who visits sites now and then. A site engineer would be the reverse.
+23-0000,lawyer,Drafting and reviewing documents,35,guess,Assumes a lawyer who is rarely in court. A public defender would spend far more time there.
+23-0000,lawyer,Research and strategy,20,guess,Assumes a lawyer who is rarely in court. A public defender would spend far more time there.
+23-0000,lawyer,Clients and colleagues,20,guess,Assumes a lawyer who is rarely in court. A public defender would spend far more time there.
+23-0000,lawyer,Admin and billing,20,guess,Assumes a lawyer who is rarely in court. A public defender would spend far more time there.
+23-0000,lawyer,Court,5,guess,Assumes a lawyer who is rarely in court. A public defender would spend far more time there.
+27-0000,graphic designer,Designing,50,guess,Assumes a designer employed by a company. Freelancers would spend more time finding work.
+27-0000,graphic designer,Clients and team,20,guess,Assumes a designer employed by a company. Freelancers would spend more time finding work.
+27-0000,graphic designer,Revisions,15,guess,Assumes a designer employed by a company. Freelancers would spend more time finding work.
+27-0000,graphic designer,Files and admin,15,guess,Assumes a designer employed by a company. Freelancers would spend more time finding work.
+37-0000,janitor,Floors,30,guess,Assumes an evening shift in an office building. Schools and hospitals would differ.
+37-0000,janitor,Restrooms,25,guess,Assumes an evening shift in an office building. Schools and hospitals would differ.
+37-0000,janitor,Trash,15,guess,Assumes an evening shift in an office building. Schools and hospitals would differ.
+37-0000,janitor,Windows and surfaces,15,guess,Assumes an evening shift in an office building. Schools and hospitals would differ.
+37-0000,janitor,Moving and setting up,15,guess,Assumes an evening shift in an office building. Schools and hospitals would differ.
+39-0000,childcare worker,Watching and playing,45,guess,Assumes a daycare center with toddlers. Older children need less hands-on care.
+39-0000,childcare worker,"Meals, changing and care",25,guess,Assumes a daycare center with toddlers. Older children need less hands-on care.
+39-0000,childcare worker,Cleaning,15,guess,Assumes a daycare center with toddlers. Older children need less hands-on care.
+39-0000,childcare worker,Breaks,10,guess,Assumes a daycare center with toddlers. Older children need less hands-on care.
+39-0000,childcare worker,Parents and records,5,guess,Assumes a daycare center with toddlers. Older children need less hands-on care.
+41-0000,shop salesperson,Helping customers,35,guess,Assumes a mid-sized shop on an average day. Busy stores would shift time towards customers.
+41-0000,shop salesperson,Stocking and tidying,35,guess,Assumes a mid-sized shop on an average day. Busy stores would shift time towards customers.
+41-0000,shop salesperson,Taking payments,15,guess,Assumes a mid-sized shop on an average day. Busy stores would shift time towards customers.
+41-0000,shop salesperson,Waiting and breaks,10,guess,Assumes a mid-sized shop on an average day. Busy stores would shift time towards customers.
+41-0000,shop salesperson,Admin and training,5,guess,Assumes a mid-sized shop on an average day. Busy stores would shift time towards customers.
+45-0000,crop farmworker,Planting and picking,60,guess,Assumes harvest season. The rest of the year looks different.
+45-0000,crop farmworker,Sorting and packing,15,guess,Assumes harvest season. The rest of the year looks different.
+45-0000,crop farmworker,Equipment and irrigation,10,guess,Assumes harvest season. The rest of the year looks different.
+45-0000,crop farmworker,Breaks,10,guess,Assumes harvest season. The rest of the year looks different.
+45-0000,crop farmworker,Moving between fields,5,guess,Assumes harvest season. The rest of the year looks different.
+51-0000,factory assembler,Assembling,65,guess,Assumes a steady line without stoppages.
+51-0000,factory assembler,Checking quality,10,guess,Assumes a steady line without stoppages.
+51-0000,factory assembler,Materials and setup,10,guess,Assumes a steady line without stoppages.
+51-0000,factory assembler,Waiting and breaks,10,guess,Assumes a steady line without stoppages.
+51-0000,factory assembler,Cleaning up,5,guess,Assumes a steady line without stoppages.
