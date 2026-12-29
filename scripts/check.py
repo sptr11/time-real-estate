@@ -43,12 +43,21 @@ for x in R["shares"]:
     need(x["study"] in ids, f"share for unknown study {x['study']}")
     need(x["unit"] in ("percent", "hours"), f"{x['study']}: unit {x['unit']}")
 est = {}
+est_basis = {}
 for e in R["estimates"]:
-    est.setdefault(e["group"], []).append(float(e["percent"]))
     need(e["basis"] in ("part estimate", "guess") and e["assumption"], f"estimate {e['group']}: basis or assumption missing")
+    est_basis.setdefault(e["group"], set()).add(e["basis"])
+    if e["basis"] == "part estimate":
+        need(e["percent"].strip(), f"part estimate {e['group']}: missing percent")
+        est.setdefault(e["group"], []).append(float(e["percent"]))
+    else:
+        need(not e["percent"].strip(), f"pure guess {e['group']}: should not have a percent")
+        est.setdefault(e["group"], [])
 for k, v in est.items():
     need(k in gc, f"estimate for unknown group {k}")
-    need(sum(v) == 100, f"estimate {k} adds up to {sum(v):g}")
+    need(len(est_basis[k]) == 1, f"estimate {k} mixes basis types")
+    if next(iter(est_basis[k])) == "part estimate":
+        need(sum(v) == 100, f"part estimate {k} adds up to {sum(v):g}")
 
 # Post-build site artifact checks
 if OUT.exists():
@@ -65,11 +74,11 @@ if OUT.exists():
         jj = json.loads(jj_path.read_text(encoding="utf-8"))
         need(len(jj) == 830, f"jobs.json has {len(jj)} items, expected 830")
         need(sum(1 for x in jj if x.get("evidence") == "measured") == 6, "jobs.json measured count != 6")
-        need(sum(1 for x in jj if x.get("evidence") == "thin") == 14, "jobs.json thin count != 14")
+        need(sum(1 for x in jj if x.get("evidence") == "thin") == 16, "jobs.json thin count != 16")
         need(any(x.get("mean_pay") is None for x in jj), "jobs.json should preserve null mean_pay for suppressed wages")
     if sj_path.exists():
         sj = json.loads(sj_path.read_text(encoding="utf-8"))
-        need(len(sj) == 22, f"studies.json has {len(sj)} items, expected 22")
+        need(len(sj) == 24, f"studies.json has {len(sj)} items, expected 24")
         need(all(isinstance(x.get("plot_year"), int) for x in sj), "studies.json plot_year should be int")
     prefixes = sorted({c[:2] for c in gc})
     for p in prefixes:

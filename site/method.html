@@ -51,7 +51,7 @@
     <ul>
       <li><span class="badge measured">Recent, measured</span> At least one study used a direct or logged measurement method (<code>observed</code>, <code>system logs</code>, <code>random prompts</code>, or <code>diary</code>), ended data collection in <strong>2015 or later</strong>, and was checked in something other than press coverage.</li>
       <li><span class="badge thin">Thin evidence</span> At least one study exists, but it is older than 2015, lacks collection dates, relies on self-reported survey estimates or unstated methods, or was checked only through press coverage.</li>
-      <li><span class="badge none">None found</span> Three rounds of searching found no usable, checkable time study. This does not prove no study exists anywhere.</li>
+      <li><span class="badge none">None found</span> We didn't find a usable time study. Some jobs were searched much less than others, so one may exist.</li>
     </ul>
     <p><strong>Group-level vs. job-level evidence:</strong> Four studies (construction crews, university researchers, sales professionals, and maintenance technicians) cover broad populations without a single BLS job code. They count toward their group plot on the Map, and appear as a secondary <em>group-wide study</em> note inside Job panels, without inflating individual job evidence counts.</p>
 
@@ -81,8 +81,13 @@
 
   <section id="weak">
     <h2>What is still weak</h2>
-    <p>All 22 studies have been reopened and tagged with what we read and where they fall short. The four weakest entries in the dataset:</p>
+    <p>All 24 studies have been reopened and tagged with what we read and where they fall short. Five of the weakest entries:</p>
     <div class="weak-grid">
+      <article class="weak-card">
+        <h3>Commissary cashiers (2004)</h3>
+        <p>Quoted second-hand in a student thesis. We have not seen the original, and no method or sample size is given.</p>
+        <a class="btn sm ghost" href="./explore.html?tab=studies&study=cashiers-2004">Inspect in Explore →</a>
+      </article>
       <article class="weak-card">
         <h3>Maintenance technicians (2012)</h3>
         <p>A trade article quoting a consultant, with no stated method, sample size, or collection year.</p>
@@ -108,10 +113,10 @@
 
   <section id="estimates">
     <h2>Guessed days (<code>estimates.csv</code>)</h2>
-    <p>For 15 groups we did not find a study that shows a full day for the job on the Map. Some of these groups have studies, but they cover part of the day, give only rough shares, or look at a different job. For these groups the Map can show a day that we estimated. It is marked <strong>Part estimate</strong> if some of it comes from a study, and <strong>Guess</strong> if none of it does.</p>
+    <p>For 15 groups we did not find a study that shows a full day for the job on the Map. Some of these groups have studies, but they cover part of the day, give only rough shares, or look at a different job. For the six groups anchored by a partial study, the Map can show a <strong>Part estimate</strong> with hatched bars. For the nine groups with no study anchoring the split, it shows a <strong>Guess</strong>: a plain list of typical activities with no percentages or sized bars.</p>
     <p>Guesses are kept apart from the evidence:</p>
     <ul>
-      <li>Drawn with diagonal hatching and a dashed border, labeled <strong>Not evidence</strong>, with the key assumption printed directly beneath.</li>
+      <li>Part estimates are drawn with diagonal hatching and a dashed border; pure guesses omit percentages altogether. Both are labeled <strong>Not evidence</strong>, with the key assumption printed directly beneath.</li>
       <li>Stored in their own file (<code>estimates.csv</code>), never merged into <code>studies.csv</code> or <code>shares.csv</code>.</li>
       <li>Never counted toward evidence totals, hidden while viewing the <em>What's known</em> layer, and excluded from the <em>Compare</em> tab.</li>
       <li>Turned off by unticking <strong>Show guesses</strong>, which shows the official O*NET tasks instead.</li>
@@ -135,8 +140,8 @@
           <tr><td><code>groups.csv</code></td><td>One occupation group with BLS hours</td><td class="r-align num">22</td><td><a href="./data/csv/groups.csv" download>CSV ↓</a></td></tr>
           <tr><td><code>jobs.csv</code></td><td>One detailed BLS job with counts and pay</td><td class="r-align num">830</td><td><a href="./data/csv/jobs.csv" download>CSV ↓</a></td></tr>
           <tr><td><code>tasks.csv</code></td><td>One O*NET 31.0 task matched to a job</td><td class="r-align num">18,465</td><td><a href="./data/csv/tasks.csv" download>CSV ↓</a></td></tr>
-          <tr><td><code>studies.csv</code></td><td>One time study with method, sample, and limits</td><td class="r-align num">22</td><td><a href="./data/csv/studies.csv" download>CSV ↓</a></td></tr>
-          <tr><td><code>shares.csv</code></td><td>One activity inside one study</td><td class="r-align num">94</td><td><a href="./data/csv/shares.csv" download>CSV ↓</a></td></tr>
+          <tr><td><code>studies.csv</code></td><td>One time study with method, sample, and limits</td><td class="r-align num">24</td><td><a href="./data/csv/studies.csv" download>CSV ↓</a></td></tr>
+          <tr><td><code>shares.csv</code></td><td>One activity inside one study</td><td class="r-align num">103</td><td><a href="./data/csv/shares.csv" download>CSV ↓</a></td></tr>
           <tr><td><code>estimates.csv</code></td><td>One activity in a guessed day (not evidence)</td><td class="r-align num">70 (15 days)</td><td><a href="./data/csv/estimates.csv" download>CSV ↓</a></td></tr>
         </tbody>
       </table>
@@ -147,7 +152,7 @@
       <li>Every study has a unique ID, title, group, <code>share_of</code>, method, sample, country, source, verification level, <code>known_limits</code>, and publication year.</li>
       <li>Whole-day percentage studies without qualifiers sum to 98.5–101.5% unless explicitly noted in <code>known_limits</code>.</li>
       <li>Every job code referenced by a study exists in <code>jobs.csv</code> and belongs to that study's group.</li>
-      <li>Every estimate row is tagged <code>guess</code> or <code>part estimate</code>, carries a non-empty assumption, and each estimated day sums to 100%.</li>
+      <li>Every estimate row is tagged <code>guess</code> or <code>part estimate</code> and carries a non-empty assumption; each <code>part estimate</code> day sums to 100%, and pure <code>guess</code> rows carry no percentages.</li>
     </ul>
   </section>
 

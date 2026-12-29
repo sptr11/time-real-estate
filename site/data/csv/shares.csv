@@ -93,3 +93,12 @@ maintenance-2012,Waiting,17,percent,,no
 maintenance-2012,Travel,17,percent,,no
 maintenance-2012,Finding information,7,percent,,no
 maintenance-2012,Administration,7,percent,,no
+cashiers-2004,Scanning and weighing,5,hours,,no
+cashiers-2004,Keypad entry,2,hours,,no
+cashiers-2004,Cleaning the scanner window,0.5,hours,,no
+janitors-2025,Malls: common areas,29,percent,,no
+janitors-2025,Malls: bathrooms,27,percent,,no
+janitors-2025,Airports: common areas,32,percent,,no
+janitors-2025,Airports: bathrooms,24,percent,,no
+janitors-2025,Event centers: common areas,47,percent,,no
+janitors-2025,Event centers: bathrooms,11,percent,,no

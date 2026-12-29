@@ -259,22 +259,26 @@ const renderDayBlock = (g) => {
   const guessesAllowed = showGuesses && layer !== 'known';
   if (g.estimate && g.estimate.length > 0 && guessesAllowed) {
     const first = g.estimate[0];
-    const basisLabel = first.basis === 'part estimate' ? 'Part estimate · Not evidence' : 'Guess · Not evidence';
-    const strip = `<div class="strip hatched" aria-hidden="true">${g.estimate
-      .map((r, i) => `<i style="flex:${Math.max(1, Number(r.percent) || 0)} 0 0;--k:var(--${COLORS[i % COLORS.length]})"></i>`)
-      .join('')}</div>`;
-    const rows = g.estimate
-      .map(
-        (r, i) =>
-          `<div class="g hatched"><i style="--k:var(--${COLORS[i % COLORS.length]})"></i><span>${esc(r.activity)}</span><b>${esc(r.percent)}%</b></div>`
-      )
-      .join('');
+    const isPart = first.basis === 'part estimate' && g.estimate.every((r) => r.percent != null);
+    const basisLabel = isPart ? 'Part estimate · Not evidence' : 'Guess · Not evidence';
+    const body = isPart
+      ? `<div class="strip hatched" aria-hidden="true">${g.estimate
+          .map((r, i) => `<i style="flex:${Math.max(1, Number(r.percent) || 0)} 0 0;--k:var(--${COLORS[i % COLORS.length]})"></i>`)
+          .join('')}</div>` +
+        g.estimate
+          .map(
+            (r, i) =>
+              `<div class="g hatched"><i style="--k:var(--${COLORS[i % COLORS.length]})"></i><span>${esc(r.activity)}</span><b>${esc(r.percent)}%</b></div>`
+          )
+          .join('')
+      : `<p class="meta">Typical activities only — no time shares, since no study anchors them.</p>
+         <ul>${g.estimate.map((r) => `<li>${esc(r.activity)}</li>`).join('')}</ul>`;
     return `<section class="day">
       <div class="day-head">
         <h3>A ${esc(first.job)}'s day</h3>
         <span class="badge guess">${esc(basisLabel)}</span>
       </div>
-      ${strip}${rows}
+      ${body}
       <p class="assumption"><strong>Assumption:</strong> ${esc(first.assumption)}</p>
       <div class="panel-actions">
         <button type="button" class="btn sm ghost" id="switch-to-tasks">Show official O*NET tasks instead</button>
@@ -409,7 +413,7 @@ const renderInfo = () => {
         })
         .join('')
     : `<div class="void blank" aria-hidden="true"></div>
-       <p class="kind">No time study found for this group across three search rounds.</p>`;
+       <p class="kind">We didn't find a usable time study for this group. Some jobs were searched much less than others, so one may exist.</p>`;
 
   $('info').innerHTML = `
     <div class="day-head">

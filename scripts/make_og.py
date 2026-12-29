@@ -82,7 +82,7 @@ def compute_layout(groups):
     return rects
 
 
-def write_svg(groups, rects, total_hours, measured_groups, total_groups):
+def write_svg(groups, rects, total_hours, measured_groups, total_groups, study_count):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
         '<defs>',
@@ -122,7 +122,7 @@ def write_svg(groups, rects, total_hours, measured_groups, total_groups):
                 y += 18
             if y + 6 < r["y"] + r["h"]:
                 parts.append(f'<text x="{r["x"]+9:.1f}" y="{y+1:.1f}" font-family="Overpass, system-ui, Helvetica, Arial, sans-serif" font-size="13" fill="#3a3846">{round(g["weekly_hours"]/1e6)}M hrs</text>')
-    parts.append(f'<text x="56" y="606" font-family="Overpass, system-ui, Helvetica, Arial, sans-serif" font-size="15" fill="#5a5866">Source: US BLS 2025, O*NET 31.0, and 22 time studies   ·   Solid = timed since 2015   ·   Pale = thin   ·   Hatched = none found</text>')
+    parts.append(f'<text x="56" y="606" font-family="Overpass, system-ui, Helvetica, Arial, sans-serif" font-size="15" fill="#5a5866">Source: US BLS 2025, O*NET 31.0, and {study_count} time studies   ·   Solid = timed since 2015   ·   Pale = thin   ·   Hatched = none found</text>')
     parts.append('</svg>\n')
     (SITE / "og.svg").write_text("\n".join(parts), encoding="utf-8")
 
@@ -144,10 +144,11 @@ def write_png():
 
 def build_og():
     groups = json.loads(GROUPS_JSON.read_text(encoding="utf-8"))
+    studies = json.loads((SITE / "data" / "studies.json").read_text(encoding="utf-8"))
     total_hours = sum(g["weekly_hours"] for g in groups)
     measured_groups = sum(1 for g in groups if g["evidence"] == "measured")
     rects = compute_layout(groups)
-    write_svg(groups, rects, total_hours, measured_groups, len(groups))
+    write_svg(groups, rects, total_hours, measured_groups, len(groups), len(studies))
     write_png()
 
 

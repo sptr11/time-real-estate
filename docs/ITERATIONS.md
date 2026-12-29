@@ -1,5 +1,18 @@
 # Iterations
 
+## 2026-12-28: corrections
+
+**What:**
+
+- Added two studies, both thin evidence: commissary cashiers (2004) and California janitors (2025). That makes 24.
+- Took the cashier line out of the article. It said there was no study, and there is one.
+- Removed the percentages from the nine pure guesses. They now show a plain list of activities. The six part estimates keep theirs.
+- Replaced "three rounds of searching" with wording that says some jobs were searched much less than others.
+
+**Why:** The site overstated how thoroughly we had searched, and the guessed percentages looked more exact than they were.
+
+**Result:** Groups timed since 2015 stay at 3 of 22, and jobs at 6 of 830. The janitor report doesn't say when its video was filmed, so it doesn't count as recent. Janitors keep a guessed day, because the study left out office buildings.
+
 ## 2026-12-26: data
 
 **What:** Built the six data files, the build script and its checks. Reopened all 22 studies.
