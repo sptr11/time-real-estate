@@ -435,6 +435,8 @@ aside.panel h3 { font-size: 16px; margin: 16px 0 6px; }
 }
 .r em { display: block; height: 11px; background: var(--flood); border-radius: 2px; font-style: normal; }
 .r b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.r.wide { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 8.2em; }
+.r.wide b { white-space: normal; }
 .r .calc-flag { font-size: 11px; color: var(--mute); font-weight: 400; display: block; }
 .void { height: 56px; border-radius: 3px; margin: 8px 0; }
 .panel-chip {
