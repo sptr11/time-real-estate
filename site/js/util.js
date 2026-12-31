@@ -40,6 +40,7 @@ export const fmtPct = (v) => {
 export const fmtShareValue = (share) => {
   if (!share || share.value == null) return '—';
   const raw = share.unit === 'hours' ? `${share.value} h` : `${share.value}%`;
+  if (/\b(third|fifth)$/.test(share.qualifier || '')) return share.qualifier; // the source gives only a fraction
   return share.qualifier ? `${share.qualifier} ${raw}` : raw;
 };
 
@@ -110,12 +111,13 @@ export const renderStudyBars = (study, barColor = 'var(--flood)') => {
         )
         .join('')}</div>`
     : '';
+  const rowClass = shares.some((x) => x.qualifier) ? 'r wide' : 'r';
   const rows = shares
     .map((r, i) => {
       const pctWidth = Math.min(100, Math.max(1, (100 * (Number(r.value) || 0)) / maxVal));
       const color = stackable ? `var(--${C[i % C.length]})` : barColor;
       const calc = r.calculated === 'yes' ? '<span class="calc-flag">(calculated remainder)</span>' : '';
-      return `<div class="r"><span>${esc(r.activity)}${calc}</span><em style="width:${pctWidth.toFixed(1)}%;background:${color}"></em><b>${esc(fmtShareValue(r))}</b></div>`;
+      return `<div class="${rowClass}"><span>${esc(r.activity)}${calc}</span><em style="width:${pctWidth.toFixed(1)}%;background:${color}"></em><b>${esc(fmtShareValue(r))}</b></div>`;
     })
     .join('');
   return strip + rows;
